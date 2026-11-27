@@ -69,12 +69,24 @@ function buildSchedule(plant, day) {
   return schedule;
 }
 
-/** Aktuelle Phase einer Pflanze an einem Tag. */
+/** Aktuelle Phase einer Pflanze an einem Tag (wie getStatus in app.js). */
 export function getStatus(plant, iso) {
   const day = daysBetween(plant.germDate, iso);
   const schedule = buildSchedule(plant, day);
-  return { day, phase: schedule.find((p) => day >= p.startDay && day < p.endDay) ?? null };
+  const totalDays = schedule.at(-1)?.endDay ?? 0;
+  return {
+    type: profileOf(plant),
+    day,
+    week: day >= 0 ? Math.floor(day / 7) + 1 : 0,
+    schedule,
+    phase: schedule.find((p) => day >= p.startDay && day < p.endDay) ?? null,
+    planned: day < 0,
+    finished: day >= totalDays,
+    totalDays,
+  };
 }
+
+export const isValidPlant = validPlant;
 
 /** Empfohlene Lichtdauer am Ort (kürzeste der aktiven Pflanzen) – wie `recommendedLight` in app.js. */
 export function recommendedLight(plants, locId, iso) {

@@ -1,7 +1,7 @@
 # Home-Assistant-App „GrowAssistent“.
 # Version und Image setzt homeassistant/build-image.ps1 beim Veröffentlichen (Version = Desktop-App-Version).
 name: GrowAssistent
-version: "1.9.12.2"
+version: "1.9.12.3"
 slug: growassistent
 url: https://github.com/davidduckwitz/growassistant-homeassistant-integration
 description: Pflanzen-Tagebuch mit Phasen, Aufgaben, Licht-, Klima- und Gieß-Empfehlungen – Sensoren und Steckdosen direkt aus Home Assistant
@@ -18,5 +18,8 @@ panel_icon: mdi:sprout
 panel_title: GrowAssistent
 # Zugriff auf Geräte, Zustände und Dienste von Home Assistant (SUPERVISOR_TOKEN)
 homeassistant_api: true
+# Entitäten für Dashboard-Karten über MQTT-Discovery, falls der Broker „Mosquitto“ installiert ist (sonst REST)
+services:
+  - mqtt:want
 # SQLite-Datenbank liegt in /data – für ein konsistentes Backup die App währenddessen anhalten
 backup: cold

@@ -11,6 +11,7 @@ Sensoren, Steckdosen, Lampen, Lüfter und Kameras kommen ohne Einrichtung aus Ho
 - Licht-, Klima- (VPD) und Gieß-Empfehlungen je Ort
 - Geräte aus Home Assistant: Messwerte mit Verlauf, Kamerabilder, Steckdosen schalten
 - Automatisierungen (Zeitplan, Licht nach Pflanzenphase, Wenn-dann-Regeln) – laufen auch bei geschlossener Oberfläche
+- Werte als Entitäten für Dashboard-Karten (Growbox, Pflanzen, Ernten, offene Aufgaben) und Knöpfe zum Abhaken
 - Alle Funktionen ohne Lizenzschlüssel
 
 ## Voraussetzungen
@@ -69,6 +70,61 @@ Sensoren, Steckdosen, Lampen, Lüfter und Kameras kommen ohne Einrichtung aus Ho
 
 Am Handy: In der Home-Assistant-App erscheint GrowAssistent ebenfalls in der Seitenleiste.
 
+## Dashboard-Karten
+
+Die App stellt ihre Werte als Entitäten bereit – für Kacheln, Anzeigen und Verläufe in deinen Dashboards:
+
+| Gerät | Entitäten (Beispiele) |
+|---|---|
+| **GrowAssistent** | `sensor.growassistent_plants_active`, `…_tasks_open`, `…_next_harvest`, `…_last_harvest`, `…_harvest_total` |
+| **je Ort**, z. B. „Growbox“ | `sensor.growassistent_growbox_temperature`, `…_humidity`, `…_vpd`, `…_light_recommended`, `…_plants`, `binary_sensor.growassistent_growbox_light_on_plan` |
+| **je Pflanze**, z. B. „Northern Lights“ | `sensor.growassistent_northern_lights_phase`, `…_day`, `…_progress`, `…_harvest_in`, `…_tasks_open`, `…_yield`; Knöpfe `button.growassistent_northern_lights_done_water` („Gegossen“), `…_done_feed` („Gedüngt“) u. a. |
+
+**Empfohlen:** die App **Mosquitto broker** installieren und die **MQTT**-Integration einrichten (Home Assistant
+schlägt sie nach der Installation vor). Dann erscheinen Growbox und Pflanzen als eigene Geräte unter
+*Einstellungen → Geräte & Dienste → MQTT* und lassen sich Bereichen zuordnen. Ohne Mosquitto gibt es die Entitäten
+auch, aber ohne Gerät – und ohne Knöpfe.
+
+Beispiel-Karte (Dashboard bearbeiten → **Karte hinzufügen** → **Manuell**; Namen an deine Orte/Pflanzen anpassen):
+
+```yaml
+type: vertical-stack
+cards:
+  - type: tile
+    entity: sensor.growassistent_northern_lights_phase
+    name: Northern Lights
+    icon: mdi:cannabis
+  - type: glance
+    entities:
+      - entity: sensor.growassistent_northern_lights_day
+        name: Tag
+      - entity: sensor.growassistent_northern_lights_progress
+        name: Fortschritt
+      - entity: sensor.growassistent_northern_lights_harvest_in
+        name: Ernte in
+  - type: gauge
+    entity: sensor.growassistent_growbox_vpd
+    name: VPD Growbox
+    min: 0
+    max: 2
+    severity:
+      green: 0.8
+      yellow: 1.3
+      red: 1.6
+  - type: entities
+    title: Heute
+    entities:
+      - entity: sensor.growassistent_northern_lights_tasks_open
+        name: Offene Aufgaben
+      - entity: button.growassistent_northern_lights_done_water
+      - entity: button.growassistent_northern_lights_done_feed
+  - type: history-graph
+    hours_to_show: 24
+    entities:
+      - sensor.growassistent_growbox_temperature
+      - sensor.growassistent_growbox_humidity
+```
+
 ## Updates
 
 Neue Versionen zeigt Home Assistant unter **Einstellungen → Apps** bzw. bei den Updates an.
@@ -100,7 +156,7 @@ vorher bei Bedarf unter **Einstellungen → Backup exportieren** sichern.
 Kostenlos nutzbar in deinem Home Assistant, alle Rechte vorbehalten – Details in [LICENSE](LICENSE).
 Bilder, Bibliotheken und Schriften Dritter: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Version 1.9.12.2 · Weitere Infos in [growassistent/DOCS.md](growassistent/DOCS.md)
+Version 1.9.12.3 · Weitere Infos in [growassistent/DOCS.md](growassistent/DOCS.md)
 
 ---
 
