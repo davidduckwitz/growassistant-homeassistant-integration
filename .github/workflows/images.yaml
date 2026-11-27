@@ -34,7 +34,8 @@ jobs:
 
       - name: Version aus config.yaml
         id: version
-        run: echo "version=$(sed -n 's/^version: "\(.*\)"/\1/p' growassistent/config.yaml)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "version=$(sed -n 's/^version: "\(.*\)"/\1/p' growassistent/config.yaml)" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
