@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.9.12.2
+
+- Home Assistant unter „Integrationen“: Adresse, Token und Netzwerksuche ausgeblendet – die Verbindung richtet die
+  App selbst ein. „Verbindung testen“ und „Geräte importieren“ bleiben.
+
 ## 1.9.12.1
 
 - Tuya-Einrichtung und USB-Kameras ausgeblendet: Tuya-Geräte richtest du in Home Assistant ein (Integration
