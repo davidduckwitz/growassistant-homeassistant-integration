@@ -25,6 +25,7 @@ import {
 import { buildICS } from './ics.js';
 import { HELP_SECTIONS, VIEW_HELP, ACTION_TIPS } from './help.js';
 import { plantSvg } from './plantart.js';
+import { TRAINING_METHODS, TRAINING_ORDER, normalizeTraining, trainingActive, activeTraining, ruleApplies, offersTraining } from './training.js';
 import { createHubUI } from './hubui.js';
 import { createTuyaUI } from './tuyaui.js';
 import { createTuyaShareUI } from './tuyashareui.js';
@@ -223,6 +224,7 @@ const normalizePlants = (plants = []) => plants
     id: p.id ?? newId(), name: 'Pflanze', notes: '', ...p,
     createdAt: p.createdAt ?? p.germDate,
     journal: Array.isArray(p.journal) ? p.journal : [],
+    training: normalizeTraining(p.training),
   }));
 
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -387,6 +389,7 @@ function rulesFor(plant, status) {
   }
   for (const t of type.tasks) {
     if (t.phases && !t.phases.includes(phase.id)) continue;
+    if (!ruleApplies(plant, t)) continue; // Topping/LST/Mainlining nur, wenn für die Pflanze gewählt
     rules.push({ ...t, title: t.title.replace('{light}', lightLabel(phase.light)) });
   }
   return rules;
@@ -1238,6 +1241,10 @@ function renderGuide() {
             </tbody>
           </table>
         </div>
+        ${offersTraining(t) ? `<div class="mt-4 space-y-2">
+          <h3 class="text-sm font-semibold text-slate-900">Training – Anleitungen</h3>
+          ${TRAINING_ORDER.map((m) => trainingGuide(m, { auto: t.variantId === 'auto' })).join('')}
+        </div>` : ''}
       </section>`;
     }).join('')}
   </div>`;
@@ -1354,6 +1361,45 @@ function climateSection(plant, s) {
   </section>`;
 }
 
+/** Eine Trainingsmethode mit Anleitung (aufklappbar). */
+function trainingGuide(method, { open = false, auto = false } = {}) {
+  const t = TRAINING_METHODS[method];
+  const list = (items, cls, iconName) => items.map((x) => `<li class="flex gap-2">${icon(iconName, `mt-0.5 h-3.5 w-3.5 shrink-0 ${cls}`)}${esc(x)}</li>`).join('');
+  return `<details class="group rounded-xl border border-slate-200 bg-white" ${open ? 'open' : ''}>
+    <summary class="flex cursor-pointer list-none items-center gap-2 p-3 text-sm font-semibold text-slate-800">
+      ${icon(t.icon, 'h-4 w-4 text-leaf-600')}${t.label}
+      <span class="ml-auto text-xs font-normal text-slate-500 group-open:hidden">Anleitung</span>
+      <span class="text-slate-400 transition group-open:rotate-90">${icon('chevron-right')}</span>
+    </summary>
+    <div class="space-y-3 border-t border-slate-100 p-3 text-sm text-slate-700">
+      <p class="text-slate-600">${esc(t.short)}</p>
+      ${auto && !t.autoOk ? `<p class="flex gap-2 rounded-lg bg-amber-50 p-2 text-amber-800">${icon('triangle-alert', 'mt-0.5 h-3.5 w-3.5 shrink-0')}Für Autoflower nicht empfohlen – die Wachstumsphase ist zu kurz zur Erholung.</p>` : ''}
+      <p><span class="font-medium text-slate-800">Wann:</span> ${esc(t.when)}</p>
+      <div><p class="font-medium text-slate-800">So geht's</p>
+        <ol class="mt-1 list-decimal space-y-1 pl-5">${t.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <div><p class="font-medium text-slate-800">Tipps</p><ul class="mt-1 space-y-1">${list(t.tips, 'text-leaf-600', 'lightbulb')}</ul></div>
+      <div><p class="font-medium text-slate-800">Häufige Fehler</p><ul class="mt-1 space-y-1">${list(t.mistakes, 'text-amber-600', 'triangle-alert')}</ul></div>
+    </div>
+  </details>`;
+}
+
+/** Trainings-Karte in der Pflanzenansicht: gewählte Methoden mit Anleitung. */
+function trainingSection(plant, s) {
+  if (!offersTraining(s.type)) return '';
+  const methods = activeTraining(plant);
+  const auto = s.type.variantId === 'auto';
+  const inVeg = s.phase?.id === 'veg' || s.phase?.id === 'seedling';
+  return `<div class="space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-sm font-semibold text-slate-900">Training</h3>
+      <button data-action="edit-plant" data-id="${plant.id}" class="text-xs font-medium text-leaf-700 hover:underline">Auswahl ändern</button>
+    </div>
+    ${methods.length
+      ? methods.map((m) => trainingGuide(m, { open: inVeg && methods.length === 1, auto })).join('')
+      : '<p class="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">Kein Training gewählt. Topping, LST oder Mainlining lassen sich über „Auswahl ändern“ hinzufügen – Anleitungen stehen auch im Regelwerk.</p>'}
+  </div>`;
+}
+
 function timelineSection(plant, s) {
   const { type } = s;
   const triggerPhase = type.phases.find((p) => p.trigger);
@@ -1383,6 +1429,7 @@ function timelineSection(plant, s) {
     ${stageStrip(plant, s)}
     ${plantContext(plant)}
     ${climateSection(plant, s)}
+    ${trainingSection(plant, s)}
     ${triggerPhase ? `<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
       <label class="block text-sm font-medium text-emerald-900">Auf 12/12 umgestellt am</label>
       <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -1588,6 +1635,15 @@ function openPlantDialog(plant = null, preset = {}) {
   f.potType.innerHTML = Object.entries(POT_TYPES).map(([id, t]) => `<option value="${id}" ${id === (plant?.potType ?? 'plastic') ? 'selected' : ''}>${t.label}</option>`).join('');
   f.locationId.innerHTML = `<option value="">Kein Ort</option>${state.locations.map((l) =>
     `<option value="${l.id}" ${l.id === plant?.locationId ? 'selected' : ''}>${esc(l.name)} (${LOCATION_KINDS[l.kind].label})</option>`).join('')}`;
+  $('#training-options').innerHTML = TRAINING_ORDER.map((m) => {
+    const t = TRAINING_METHODS[m];
+    // Neue Pflanzen: nichts vorgewählt; vorhandene: gespeicherte Auswahl (alte Pflanzen: wie bisher Topping + LST)
+    const checked = plant ? trainingActive(plant, m) : false;
+    return `<label class="flex cursor-pointer items-start gap-2">
+      <input type="checkbox" name="training" value="${m}" ${checked ? 'checked' : ''} class="mt-0.5 h-4 w-4 rounded border-slate-300 text-leaf-600 focus:ring-leaf-500">
+      <span class="text-sm"><span class="font-medium text-slate-800">${t.label}</span><span class="block text-xs text-slate-500">${esc(t.short)}</span></span>
+    </label>`;
+  }).join('');
   strainSelectValue = plant?.strainId ?? preset.strainId ?? '';
   fillStrainSelect();
   $('#variant-options').dataset.type = '';
@@ -1644,6 +1700,12 @@ function updatePlantFormFields(preferredVariant, typeChanged = false) {
 
   const variant = type.variants ? f.variant?.value : null;
   const hasTrigger = profileOf({ type: type.id, variant }).phases.some((p) => p.trigger === 'flipDate');
+  // Training nur bei Arten mit Trainings-Aufgaben (Cannabis); Hinweis bei Autoflower
+  const profile = profileOf({ type: type.id, variant });
+  const training = offersTraining(profile);
+  $('#training-field').classList.toggle('hidden', !training);
+  $('#training-field').classList.toggle('block', training);
+  $('#training-auto-hint').classList.toggle('hidden', !(training && variant === 'auto'));
   $('#flip-field').classList.toggle('hidden', !hasTrigger);
   $('#flip-field').classList.toggle('block', hasTrigger);
 }
@@ -1686,6 +1748,10 @@ function handlePlantSubmit(e) {
   const potType = String(fd.get('potType') ?? '');
   if (POT_TYPES[potType] && potType !== 'plastic') plant.potType = potType; else delete plant.potType;
   if (flip) plant.flipDate = flip; else delete plant.flipDate;
+  if (offersTraining(profileOf({ ...data, variant }))) {
+    const picked = new Set(fd.getAll('training'));
+    plant.training = Object.fromEntries(TRAINING_ORDER.map((m) => [m, picked.has(m)]));
+  }
   if (!existing) state.plants.push(plant);
   // Einpflanzen bzw. Umtopfen (anderer Topf oder andere Erde): Topfvolumen vom Erden-Vorrat abziehen
   let stockNote = '';

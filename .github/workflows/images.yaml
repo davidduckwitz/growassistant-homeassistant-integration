@@ -1,0 +1,58 @@
+# Baut die Images der Home-Assistant-App auf GitHub und legt sie in die GitHub Container Registry (ghcr.io).
+# Home Assistant lädt sie dann nur noch herunter, statt selbst zu bauen – wichtig für schwache Geräte wie den
+# Raspberry Pi 3, bei denen schon ein kleiner Build Home Assistant den Speicher nehmen kann.
+#
+# Wird von homeassistant/publish-repo.ps1 als .github/workflows/images.yaml ins öffentliche Repo gelegt.
+# Einmalig nach dem ersten Lauf: auf GitHub unter „Packages“ die drei Pakete growassistent-ha-* auf „Public“ stellen.
+name: Images bauen
+
+on:
+  push:
+    branches: [main]
+    paths: ['growassistent/**', '.github/workflows/images.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: aarch64
+            platform: linux/arm64
+          - arch: armv7
+            platform: linux/arm/v7
+          - arch: amd64
+            platform: linux/amd64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version aus config.yaml
+        id: version
+        run: echo "version=$(sed -n 's/^version: "\(.*\)"/\1/p' growassistent/config.yaml)" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: growassistent
+          platforms: ${{ matrix.platform }}
+          build-args: BUILD_ARCH=${{ matrix.arch }}
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/growassistent-ha-${{ matrix.arch }}:${{ steps.version.outputs.version }}
+          labels: |
+            io.hass.type=addon
+            io.hass.arch=${{ matrix.arch }}
+            io.hass.version=${{ steps.version.outputs.version }}
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}

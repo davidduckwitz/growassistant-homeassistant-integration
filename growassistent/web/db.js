@@ -402,8 +402,10 @@ export const PLANT_TYPES = {
         tasks: [
           { id: 'light-check', title: 'Lichtzyklus prüfen ({light})', every: 1, phases: ['seedling', 'veg', 'flower-early', 'flower-late', 'flush'], icon: 'sun', priority: 'high' },
           { id: 'feed', title: 'Düngen nach N-P-K-Phase', every: 7, phases: ['veg', 'flower-early', 'flower-late'], icon: 'flask-conical' },
-          { id: 'top', title: 'Toppen / LST beginnen (ab 5. Nodium)', once: true, phases: ['veg'], icon: 'scissors' },
-          { id: 'lst', title: 'LST: Triebe nachbinden', every: 4, phases: ['veg'], icon: 'git-branch' },
+          { id: 'top', title: 'Toppen: Haupttrieb über dem 5. Nodium kappen', once: true, phases: ['veg'], icon: 'scissors', training: 'topping' },
+          { id: 'lst', title: 'LST: Triebe nachbinden', every: 4, phases: ['veg'], icon: 'git-branch', training: 'lst' },
+          { id: 'mainline-top', title: 'Mainlining: über dem 3. Nodium toppen, darunter alles entfernen', once: true, phases: ['veg'], icon: 'scissors', training: 'mainlining' },
+          { id: 'mainline-train', title: 'Mainlining: Haupttriebe nachbinden, nach 3–4 Nodien erneut toppen', every: 7, phases: ['veg'], icon: 'git-fork', training: 'mainlining' },
           { id: 'sex', title: 'Geschlecht prüfen (Vorblüten)', once: true, phases: ['flower-early'], icon: 'search', priority: 'high' },
           { id: 'light-leaks', title: 'Dunkelphase auf Lichtlecks prüfen', every: 7, phases: ['flower-early', 'flower-late', 'flush'], icon: 'moon' },
           { id: 'climate', title: 'Temperatur & Luftfeuchte kontrollieren', every: 2, phases: ['seedling', 'veg', 'flower-early', 'flower-late', 'flush'], icon: 'thermometer' },
@@ -433,7 +435,7 @@ export const PLANT_TYPES = {
         tasks: [
           { id: 'light-check', title: 'Lichtzyklus prüfen ({light})', every: 1, phases: ['seedling', 'veg', 'flower-early', 'flower-late', 'flush'], icon: 'sun' },
           { id: 'feed', title: 'Düngen (reduzierte Dosis)', every: 7, phases: ['veg', 'flower-early', 'flower-late'], icon: 'flask-conical' },
-          { id: 'lst', title: 'Sanftes LST: Triebe nachbinden', every: 4, phases: ['veg'], icon: 'git-branch' },
+          { id: 'lst', title: 'Sanftes LST: Triebe nachbinden', every: 4, phases: ['veg'], icon: 'git-branch', training: 'lst' },
           { id: 'climate', title: 'Temperatur & Luftfeuchte kontrollieren', every: 2, phases: ['seedling', 'veg', 'flower-early', 'flower-late', 'flush'], icon: 'thermometer' },
           { id: 'trichomes', title: 'Trichome mit Lupe prüfen', every: 3, phases: ['flower-late', 'flush'], icon: 'search' },
           { id: 'dry-check', title: 'Trocknungsraum prüfen (55–60 % RLF)', every: 1, phases: ['dry'], icon: 'thermometer' },

@@ -10,6 +10,7 @@ import { waterSchedule } from '../../web/water.js';
 import { waterFactors, mergeSubstrates, normalizeSubstrateList } from '../../web/substrates.js';
 import { CLIMATE_MAX_AGE } from '../../web/advisor.js';
 import { profileOf } from '../../web/db.js';
+import { ruleApplies } from '../../web/training.js';
 import { getStatus, isValidPlant, toISO } from './logic.mjs';
 
 /** wie LOG_LIMIT in app.js */
@@ -84,6 +85,7 @@ export function rulesFor(plant, status, ctx) {
   if (phase.waterEvery) rules.push({ id: 'water', title: type.waterTitle, every: waterEvery(plant, phase, ctx) });
   for (const t of type.tasks) {
     if (t.phases && !t.phases.includes(phase.id)) continue;
+    if (!ruleApplies(plant, t)) continue; // Topping/LST/Mainlining nur, wenn für die Pflanze gewählt (web/training.js)
     rules.push({ ...t, title: t.title.replace('{light}', lightLabel(phase.light)) });
   }
   return rules;

@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.9.12.4
+
+- Installation und Updates laden ein fertiges Image herunter, statt es auf dem Gerät zu bauen. Auf schwachen Geräten
+  (Raspberry Pi 3) kann das Bauen Home Assistant den Speicher nehmen – vermutlich der Grund, warum das Update auf
+  1.9.12.3 dort abbrach.
+- Training je Pflanze wählbar: LST, Topping, Mainlining – mit Schritt-für-Schritt-Anleitung, Tipps und häufigen
+  Fehlern in der Pflanzenansicht und im Regelwerk. Trainings-Aufgaben (und ihre Knöpfe) gibt es nur für gewählte Methoden.
+
 ## 1.9.12.3
 
 - Dashboard-Karten: Werte der App als Entitäten in Home Assistant – Übersicht (aktive Pflanzen, nächste/letzte
