@@ -1,0 +1,34 @@
+{
+  "product": "growassistent",
+  "tiers": [
+    { "id": "free", "name": "Free" },
+    { "id": "light", "name": "Light" },
+    { "id": "full", "name": "Full" },
+    { "id": "admin", "name": "Admin" }
+  ],
+  "features": {
+    "plants":            { "name": "Pflanzen & Tagebuch",          "min": "free" },
+    "tasks":             { "name": "Aufgaben",                     "min": "free" },
+    "calendar":          { "name": "Kalender",                     "min": "free" },
+    "locations_advisor": { "name": "Orte & Licht-Empfehlungen",    "min": "free" },
+    "strains":           { "name": "Sorten-Datenbank",             "min": "free" },
+    "diseases":          { "name": "Krankheiten & Schädlinge",     "min": "free" },
+    "guide":             { "name": "Anbau-Leitfaden",              "min": "free" },
+    "backup":            { "name": "Backup",                       "min": "free" },
+    "ics_export":        { "name": "Kalender-Export (ICS)",        "min": "light" },
+    "strains_custom":    { "name": "Eigene Sorten",                "min": "light" },
+    "fertilizers":       { "name": "Dünger-Katalog",               "min": "light" },
+    "substrates":        { "name": "Erden-Katalog & Mischrechner",  "min": "light" },
+    "ai_assistant":      { "name": "KI-Assistent",                 "min": "light" },
+    "harvest":           { "name": "Ernte, Kosten & Vergleich",      "min": "light" },
+    "photo_diary":       { "name": "Foto-Tagebuch & Zeitraffer",     "min": "light" },
+    "feeding_plan":      { "name": "Düngeplan",                    "min": "light" },
+    "devices":           { "name": "Geräte & Sensoren",            "min": "full" },
+    "automation":        { "name": "Automatisierung",              "min": "full" },
+    "vsensor_ocr":       { "name": "Virtuelle Sensoren / Bildanalyse", "min": "full" },
+    "hub_mobile":        { "name": "Hub für Mobile-Apps",          "min": "full" },
+    "sync":              { "name": "Geräte-Abgleich",              "min": "full" },
+    "alerts_ntfy":       { "name": "Alarme (ntfy)",                "min": "full" },
+    "admin_tools":       { "name": "Entwickler-Werkzeuge (Zuordnung Funktion → Stufe)", "min": "admin" }
+  }
+}

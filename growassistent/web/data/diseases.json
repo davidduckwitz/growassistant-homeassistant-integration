@@ -1,0 +1,1429 @@
+{
+  "version": 1,
+  "diseases": [
+    {
+      "id": "grauschimmel",
+      "name": "Grauschimmel",
+      "latin": "Botrytis cinerea",
+      "kind": "pilz",
+      "severity": 3,
+      "plants": [
+        "cannabis",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "strawberry",
+        "lettuce"
+      ],
+      "summary": "Der häufigste und gefährlichste Pilz im Anbau. Er befällt vor allem Blüten, Früchte und geschwächtes Gewebe und breitet sich bei hoher Luftfeuchte und stehender Luft in wenigen Tagen aus. Bei Cannabis heißt er „Bud Rot“ (Blütenfäule) und beginnt oft im Inneren dichter Blüten.",
+      "symptoms": [
+        "Grauer, staubiger Pelz („Schimmelrasen“), der beim Berühren Sporen als Wolke freigibt",
+        "Weiche, braune, matschige Stellen an Früchten, Stängeln oder im Inneren der Blüte",
+        "Einzelne Blätter an der Blüte welken und werden gelb/braun, obwohl der Rest gesund aussieht",
+        "Bei Cannabis: ein verfärbter, schlaffer „Zuckerblatt“-Zweig mitten in einer prallen Blüte ist oft das erste Zeichen",
+        "Süßlich-muffiger Geruch"
+      ],
+      "causes": [
+        "Relative Luftfeuchte dauerhaft über 60–65 % (Blüte) bzw. 80 % (Gemüse)",
+        "Zu wenig Luftbewegung, dichte Pflanzen, nasse Blätter",
+        "Verletzungen, abgestorbene Blüten- oder Blattreste als Eintrittspforte",
+        "Große Temperaturstürze zwischen Tag und Nacht (Kondenswasser)"
+      ],
+      "treatment": [
+        "Befallene Teile sofort großzügig (mindestens 5 cm ins gesunde Gewebe) mit sauberer Schere herausschneiden und luftdicht entsorgen – nicht kompostieren",
+        "Beim Schneiden vorsichtig sein: Sporen nicht aufwirbeln, Werkzeug danach desinfizieren",
+        "Luftfeuchte sofort senken (Entfeuchter, mehr Abluft, Umluftventilator), Temperatur leicht anheben",
+        "Befallene Früchte/Blüten nicht mehr essen bzw. verwenden; im Zweifel die ganze Blüte entfernen",
+        "Spritzmittel auf Blüten und Früchten vermeiden – Prävention ist hier die einzige sichere Methode"
+      ],
+      "prevention": [
+        "Luftfeuchte in der Blüte unter 50 %, spät in der Blüte unter 45 % halten",
+        "Pflanzen ausdünnen und entlauben, damit Luft durch den Bestand zieht",
+        "Morgens gießen, nie über Blüten oder Früchte",
+        "Abgestorbene Blätter und Blüten regelmäßig entfernen",
+        "Ausreichend Abstand pflanzen, im Freiland regengeschützt stellen",
+        "Sorten mit hoher Schimmelresistenz wählen (siehe Sorten-Katalog)"
+      ],
+      "note": "Bei Cannabis betrifft Blütenfäule meist die Hauptblüte kurz vor der Ernte – tägliche Kontrolle mit Taschenlampe in dichten Blüten lohnt sich.",
+      "image": "img/diseases/grauschimmel.jpg",
+      "imageCredit": {
+        "author": "Rasbak",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Aardbei_Lambada_vruchtrot_Botrytis_cinerea.jpg"
+      }
+    },
+    {
+      "id": "echter-mehltau",
+      "name": "Echter Mehltau",
+      "latin": "Podosphaera / Golovinomyces / Erysiphe",
+      "kind": "pilz",
+      "severity": 2,
+      "plants": [
+        "cannabis",
+        "cucumber",
+        "strawberry",
+        "pepper",
+        "chili",
+        "tomato"
+      ],
+      "summary": "Schönwetterpilz: Er wächst auf der Blattoberfläche und liebt trockene Luft bei hoher Luftfeuchte nachts und warmen Tagen. Er schwächt die Pflanze, weil die Fotosynthese gestört wird, und befällt in der Blüte auch die Knospen.",
+      "symptoms": [
+        "Weißer, mehlartiger Belag, zuerst auf der Blattoberseite, lässt sich abwischen",
+        "Blätter vergilben, kräuseln sich und fallen ab",
+        "Junge Triebe und Knospen verkümmern",
+        "Bei Gurke und Erdbeere: Belag auch auf Früchten, Früchte bleiben klein",
+        "Im Frühstadium nur vereinzelte weiße Flecken (Vorsicht: Verwechslungsgefahr mit Staub oder Kalkflecken)"
+      ],
+      "causes": [
+        "Wechsel zwischen warmen Tagen und feuchtkühlen Nächten",
+        "Trockene Wurzeln bei feuchter Luft, Stickstoff-Überschuss (weiches Gewebe)",
+        "Wenig Luftbewegung, Pflanzen zu dicht",
+        "Sporenflug von befallenen Nachbarpflanzen"
+      ],
+      "treatment": [
+        "Befallene Blätter entfernen und entsorgen",
+        "Luft bewegen, Luftfeuchte senken (Cannabis: Blüte < 50 %)",
+        "Im Gemüse: Netzschwefel oder Backpulver-Lösung (1 g Natron auf 1 l Wasser + Tropfen Öl) auf trockenen Blättern",
+        "Milch-Wasser-Lösung (1:8) wirkt vorbeugend und im Frühstadium",
+        "Im Cannabis-Anbau vor der Blüte behandeln (z. B. Kaliumbicarbonat); in der Blüte keine Sprühmittel auf die Knospen",
+        "Stark befallene Pflanzen früh entfernen – der Pilz überträgt sich"
+      ],
+      "prevention": [
+        "Resistente Sorten wählen",
+        "Nicht zu viel Stickstoff düngen",
+        "Gleichmäßig gießen, Luftzirkulation sicherstellen",
+        "Befallene Pflanzenreste nach der Saison entfernen",
+        "Regelmäßig die Blattoberseiten bei schrägem Licht kontrollieren"
+      ],
+      "image": "img/diseases/echter-mehltau.jpg",
+      "imageCredit": {
+        "author": "Dmitry Brant",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Powdery_mildew_9.jpg"
+      }
+    },
+    {
+      "id": "falscher-mehltau",
+      "name": "Falscher Mehltau",
+      "latin": "Pseudoperonospora cubensis / Bremia lactucae / Peronospora",
+      "kind": "pilz",
+      "severity": 3,
+      "plants": [
+        "cucumber",
+        "lettuce",
+        "cabbage",
+        "cress"
+      ],
+      "summary": "Anders als der Echte Mehltau braucht der Falsche Mehltau Feuchtigkeit auf dem Blatt. Der Pilz wächst im Blattinneren; der Belag erscheint auf der Blattunterseite. Er breitet sich bei nassem Wetter explosionsartig aus.",
+      "symptoms": [
+        "Gelbliche bis hellgrüne Flecken auf der Blattoberseite, begrenzt durch die Blattadern (eckig)",
+        "Auf der Unterseite grauvioletter bis weißer Sporenrasen, besonders morgens",
+        "Flecken werden braun und nekrotisch, Blätter vertrocknen von unten nach oben",
+        "Bei Salat: Köpfe verfärben sich, sind nicht mehr verkäuflich/genießbar",
+        "Bei Gurke: Pflanze stirbt innerhalb 2–3 Wochen ab"
+      ],
+      "causes": [
+        "Lange Blattnässe (Regen, Tau, Gießen von oben)",
+        "Kühle, feuchte Nächte",
+        "Dichter Stand, zu viel Stickstoff",
+        "Infizierte Pflanzenreste oder Samen"
+      ],
+      "treatment": [
+        "Befallene Blätter sofort entfernen",
+        "Nur noch am Boden gießen, morgens",
+        "Für Luftzug sorgen, Bestand ausdünnen",
+        "Zugelassene Kupfer- oder Pflanzenstärkungsmittel nach Packungsangabe (Wartezeit beachten)",
+        "Stark befallene Pflanzen komplett entfernen und im Hausmüll entsorgen"
+      ],
+      "prevention": [
+        "Resistente Sorten wählen (bei Salat „Bl:“-Resistenzen)",
+        "Fruchtfolge: 3–4 Jahre kein Salat/Kohl an derselben Stelle",
+        "Weiter Pflanzabstand, Anbau im Gewächshaus mit guter Lüftung",
+        "Gießwasser nicht auf die Blätter bringen"
+      ],
+      "image": "img/diseases/falscher-mehltau.jpg",
+      "imageCredit": {
+        "author": "Wee Hong",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Downy_mildew_on_leaves_of_Cucumis_sativus.jpg"
+      }
+    },
+    {
+      "id": "kraut-braunfaeule",
+      "name": "Kraut- und Braunfäule",
+      "latin": "Phytophthora infestans",
+      "kind": "pilz",
+      "severity": 3,
+      "plants": [
+        "tomato",
+        "potato"
+      ],
+      "summary": "Die gefürchtetste Krankheit bei Tomate und Kartoffel – sie verursachte die irische Hungersnot. Bei feuchtkühler Witterung kann sie eine Bestand in wenigen Tagen zerstören.",
+      "symptoms": [
+        "Unregelmäßige, wasserdurchtränkte dunkelgrüne bis braune Flecken auf Blättern",
+        "Weißlicher Sporenrasen auf der Blattunterseite bei Feuchtigkeit",
+        "Braune bis schwarze Stellen an Stängeln",
+        "Tomatenfrüchte: harte, braune, eingesunkene Flecken (Braunfäule), oft von innen verfault",
+        "Kartoffelknollen: rötlichbraune, trockene Faulstellen unter der Schale"
+      ],
+      "causes": [
+        "Feuchtkühles Wetter (Blattnässe über 10 Stunden, 10–25 °C)",
+        "Tomaten im Freiland ohne Regenschutz",
+        "Kartoffelknollen oder Pflanzenreste als Infektionsquelle",
+        "Zu dichter Stand"
+      ],
+      "treatment": [
+        "Befallene Pflanzenteile sofort entfernen; bei Kartoffeln das Kraut abschlegeln und 2 Wochen später ernten, damit Knollen nicht infiziert werden",
+        "Tomaten: stark befallene Pflanzen komplett entfernen (nicht kompostieren)",
+        "Kupferpräparate wirken nur vorbeugend; Zulassung und Wartezeit beachten",
+        "Gesunde Früchte rechtzeitig ernten und nachreifen lassen"
+      ],
+      "prevention": [
+        "Tomaten mit Regendach/im Gewächshaus kultivieren",
+        "Nur gesundes Pflanzgut verwenden, resistente Sorten (z. B. „Philovita“, „Primabella“)",
+        "Nur am Boden gießen, Blätter trocken halten, untere Blätter entfernen",
+        "Kartoffeln anhäufeln, weite Fruchtfolge (4 Jahre)",
+        "Keine Kartoffeln neben Tomaten pflanzen"
+      ],
+      "image": "img/diseases/kraut-braunfaeule.jpg",
+      "imageCredit": {
+        "author": "Downtowngal",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomato_with_Phytophthora_infestans_(late_blight).jpg"
+      }
+    },
+    {
+      "id": "bluetenendfaeule",
+      "name": "Blütenendfäule",
+      "latin": "Calciummangel an der Frucht (physiologisch)",
+      "kind": "mangel",
+      "severity": 2,
+      "plants": [
+        "tomato",
+        "pepper",
+        "chili"
+      ],
+      "summary": "Keine Infektion, sondern eine Störung der Calciumversorgung der Frucht. Betroffen sind die Früchte der ersten Trauben bei Tomate, Paprika und Chili.",
+      "symptoms": [
+        "Dunkelbraune bis schwarze, eingesunkene, lederartige Stelle an der Blütenseite (unten) der Frucht",
+        "Fleck wird mit der Zeit größer, Frucht faulig-weich",
+        "Meist an den ersten, schnell wachsenden Früchten",
+        "Blätter oben zeigen oft gekräuselte Ränder"
+      ],
+      "causes": [
+        "Unregelmäßige Wasserversorgung (Trocken- und Nässephasen) – Calcium wird nur mit dem Wasserstrom transportiert",
+        "Zu viel Stickstoff oder Kalium/Magnesium, die Calcium verdrängen",
+        "Zu hohe Salzkonzentration im Substrat (EC)",
+        "Hohe Temperaturen und trockene Luft (Verdunstung)"
+      ],
+      "treatment": [
+        "Befallene Früchte abpflücken, damit die Pflanze Kraft in gesunde Früchte steckt",
+        "Gleichmäßig gießen – lieber öfter kleine Mengen als selten viel",
+        "Bei Bedarf Calcium-Blattdünger (z. B. Calciumchlorid-Lösung) auf junge Früchte sprühen; hilft nur kurzfristig",
+        "Düngung anpassen (weniger N/K, EC prüfen)"
+      ],
+      "prevention": [
+        "Mulchen, damit die Erde gleichmäßig feucht bleibt",
+        "Substrat mit Kalk/Algenkalk versorgen (pH 6,0–6,5)",
+        "Nicht übermäßig mit Stickstoff düngen",
+        "Tropfbewässerung oder Gießroutine nutzen"
+      ],
+      "image": "img/diseases/bluetenendfaeule.jpg",
+      "imageCredit": {
+        "author": "Fructibus",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Blossom_end_rot_tomato_2017_A.jpg"
+      }
+    },
+    {
+      "id": "alternaria",
+      "name": "Dürrfleckenkrankheit",
+      "latin": "Alternaria solani",
+      "kind": "pilz",
+      "severity": 2,
+      "plants": [
+        "tomato",
+        "potato",
+        "carrot",
+        "cabbage"
+      ],
+      "summary": "Pilzkrankheit an älteren Blättern, die bei Wärme und wechselnder Feuchtigkeit auftritt. Sie schwächt die Pflanze und kann Erträge deutlich mindern.",
+      "symptoms": [
+        "Braune, runde Flecken mit konzentrischen Ringen (Zielscheiben-Muster)",
+        "Flecken beginnen an den unteren, ältesten Blättern",
+        "Umgebung vergilbt, Blatt stirbt ab und fällt",
+        "Auf Früchten dunkle, trockene, eingesunkene Stellen am Stielansatz",
+        "Bei Möhren schwarze Flecken am Laub (Möhrenschwärze)"
+      ],
+      "causes": [
+        "Warm-feuchte Witterung, Blattnässe",
+        "Nährstoffmangel (v. a. Stickstoff, Kalium) schwächt Pflanzen",
+        "Pilzsporen in Pflanzenresten im Boden"
+      ],
+      "treatment": [
+        "Befallene Blätter entfernen",
+        "Düngung ausgleichen, Pflanzen stärken",
+        "Bei starkem Befall zugelassene Fungizide (Kupfer) nach Anleitung",
+        "Pflanzenreste am Ende der Saison restlos entfernen"
+      ],
+      "prevention": [
+        "Fruchtfolge einhalten (3 Jahre Pause)",
+        "Untere Blätter entfernen, Pflanzen nicht nass gießen",
+        "Mulch gegen Spritzwasser",
+        "Resistente Sorten wählen"
+      ],
+      "image": "img/diseases/alternaria.jpg",
+      "imageCredit": {
+        "author": "Jerzy Opioła",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_a1_(3).jpg"
+      }
+    },
+    {
+      "id": "fusarium-verticillium",
+      "name": "Welkekrankheiten (Fusarium/Verticillium)",
+      "latin": "Fusarium oxysporum / Verticillium dahliae",
+      "kind": "pilz",
+      "severity": 3,
+      "plants": [
+        "tomato",
+        "cucumber",
+        "pepper",
+        "potato",
+        "strawberry",
+        "cannabis"
+      ],
+      "summary": "Bodenpilze, die in die Leitbahnen der Pflanze eindringen und den Wassertransport blockieren. Die Pflanze welkt, obwohl genug Wasser vorhanden ist. Einmal im Boden, bleiben sie jahrelang aktiv.",
+      "symptoms": [
+        "Einseitiges Welken, zuerst untere Blätter vergilben und hängen",
+        "Wenn man den Stängel längs aufschneidet: braune Leitbündel",
+        "Pflanze erholt sich auch nach dem Gießen nicht",
+        "Wachstumsstopp, Absterben einzelner Triebe",
+        "Bei Erdbeere: Blätter vertrocknen, Pflanze bleibt klein"
+      ],
+      "causes": [
+        "Verseuchte Erde oder Pflanzgefäße",
+        "Zu kühle, zu nasse Wurzelzone",
+        "Verletzte Wurzeln",
+        "Pilzsporen an Werkzeug"
+      ],
+      "treatment": [
+        "Befallene Pflanzen samt Wurzelballen entfernen und entsorgen (nicht kompostieren)",
+        "Erde nicht weiterverwenden, Töpfe heiß ausspülen/desinfizieren",
+        "Gesunde Nachbarn nicht mehr überwässern",
+        "Eine Heilung ist nicht möglich – Vorbeugung ist entscheidend"
+      ],
+      "prevention": [
+        "Veredelte oder resistente Sorten (F, V auf dem Samentütchen)",
+        "Neue, sterile Erde im Topfanbau",
+        "Fruchtfolge: 4–5 Jahre keine Nachtschatten/Gurken am selben Beet",
+        "Hygiene: Werkzeug desinfizieren, Wurzeln nicht verletzen"
+      ],
+      "image": "img/diseases/fusarium-verticillium.jpg",
+      "imageCredit": {
+        "author": "Schlaghecken Josef",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Basilikum_Fusarium-Schlaghecken.jpg"
+      }
+    },
+    {
+      "id": "wurzelfaeule",
+      "name": "Wurzelfäule",
+      "latin": "Pythium / Phytophthora / Fusarium",
+      "kind": "pilz",
+      "severity": 3,
+      "plants": [
+        "cannabis",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "lettuce",
+        "cabbage"
+      ],
+      "summary": "Krankheit des Wurzelraums – besonders in Hydro/Coco und bei Staunässe. Das Gewebe wird braun und schleimig, die Pflanze kann kein Wasser mehr aufnehmen und welkt, obwohl sie nass steht.",
+      "symptoms": [
+        "Die Pflanze hängt trotz nasser Erde, Blätter schlaff und gelb",
+        "Wurzeln braun, schleimig und riechen faulig (gesund: weiß und fest)",
+        "Wachstumsstopp, verkümmerte neue Blätter",
+        "Im Hydro-System: brauner Schleim im Behälter, trübes Wasser",
+        "Stängelbasis ist weich oder verfärbt"
+      ],
+      "causes": [
+        "Staunässe, zu große Töpfe, schlechter Abzug",
+        "Wassertemperatur über 22 °C (Hydro), zu wenig Sauerstoff",
+        "Zu häufiges Gießen ohne Abtrocknen",
+        "Verunreinigte Töpfe/Reservoire"
+      ],
+      "treatment": [
+        "Gießen sofort stoppen, Substrat austrocknen lassen",
+        "Pflanze austopfen, faule Wurzeln mit sauberer Schere entfernen und in frisches, luftiges Substrat setzen",
+        "Nützliche Bakterien/Pilze (z. B. Bacillus, Trichoderma) einbringen",
+        "Hydro: Reservoir reinigen, Wasser kühlen (18–20 °C), Luftstein/Pumpe ergänzen",
+        "Wasserstoffperoxid (3 %) in niedriger Dosierung kann im Hydro-System helfen"
+      ],
+      "prevention": [
+        "Gutes Substrat mit Drainage (Perlite 20–30 %)",
+        "Topfgröße an die Pflanze anpassen",
+        "Erst gießen, wenn die oberen 2–3 cm trocken sind (Topf anheben)",
+        "Töpfe mit Abzugslöchern, Untersetzer leeren",
+        "Saubere Arbeitsweise, Hydro-Reservoir regelmäßig reinigen"
+      ],
+      "image": "img/diseases/wurzelfaeule.jpg",
+      "imageCredit": {
+        "author": "Jerzy Opioła",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Rhododendron-Phytophthora_Root_Rot_(2).jpg"
+      }
+    },
+    {
+      "id": "umfallkrankheit",
+      "name": "Umfallkrankheit der Keimlinge",
+      "latin": "Pythium / Rhizoctonia / Fusarium",
+      "kind": "pilz",
+      "severity": 3,
+      "plants": [
+        "cannabis",
+        "cress",
+        "lettuce",
+        "cabbage",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "carrot"
+      ],
+      "summary": "Keimlinge brechen am Erdboden ein und sterben ab. Die Pilze wirken am Stängelgrund und treten bei zu viel Nässe und Kälte auf – häufig bei Anzuchtschalen, Kresse und Cannabis-Sämlingen.",
+      "symptoms": [
+        "Keimling fällt plötzlich um, Stängel am Boden dünn und braun-glasig",
+        "Weißlicher Pilzflaum auf der Erde",
+        "Ganze Schalen fallen innerhalb weniger Tage aus",
+        "Samen faulen vor dem Auflaufen"
+      ],
+      "causes": [
+        "Zu nasses, kaltes, verdichtetes Substrat",
+        "Zu dichte Aussaat, stehende Luft",
+        "Nicht keimfreie Anzuchterde, verschmutzte Schalen",
+        "Zu tiefe Aussaat, langsame Keimung"
+      ],
+      "treatment": [
+        "Befallene Sämlinge samt Erde sofort entfernen",
+        "Gießen stoppen, Substrat abtrocknen lassen, lüften",
+        "Kamillentee zum Angießen (hemmt Pilze leicht)",
+        "Bei Cannabis: dünne Schicht Sand/Perlite auf die Erdoberfläche streuen",
+        "Bei starkem Befall Aussaat neu mit frischer Erde starten"
+      ],
+      "prevention": [
+        "Saubere Aussaatgefäße und keimarme Anzuchterde",
+        "Nicht zu dicht säen, Gefäße leicht erwärmen (20–24 °C)",
+        "Von unten gießen und nur wenig",
+        "Luftzirkulation durch Ventilator (sanft)"
+      ],
+      "image": "img/diseases/umfallkrankheit.jpg",
+      "imageCredit": {
+        "author": "INAKAvillage211",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pinus_taeda_seedling_damping_off_(cropped).jpg"
+      }
+    },
+    {
+      "id": "weisse-flecken-erdbeere",
+      "name": "Weißfleckenkrankheit & Rost bei Erdbeeren",
+      "latin": "Mycosphaerella fragariae",
+      "kind": "pilz",
+      "severity": 2,
+      "plants": [
+        "strawberry"
+      ],
+      "summary": "Häufige Blattkrankheit der Erdbeere. Sie schwächt die Pflanze, vermindert Ertrag und Winterhärte.",
+      "symptoms": [
+        "Kleine rotviolette Flecken, die in der Mitte weiß ausbleichen",
+        "Flecken fließen bei starkem Befall ineinander",
+        "Blätter vertrocknen und sterben ab",
+        "Fruchtfläche bleibt oft klein"
+      ],
+      "causes": [
+        "Feucht-warmes Wetter",
+        "Dichtes Laub, wenig Luft",
+        "Reste befallener Blätter im Beet"
+      ],
+      "treatment": [
+        "Befallene Blätter entfernen",
+        "Nach der Ernte Laub zurückschneiden, Reste entsorgen",
+        "Pflanzenstärkungsmittel (Schachtelhalm) einsetzen",
+        "Stark befallene Pflanzen ersetzen"
+      ],
+      "prevention": [
+        "Resistente Sorten, weiter Abstand",
+        "Beete alle 3–4 Jahre erneuern, Fruchtfolge",
+        "Mulch aus Stroh, tropfenweise gießen"
+      ],
+      "image": "img/diseases/weisse-flecken-erdbeere.jpg",
+      "imageCredit": {
+        "author": "UrgentLeech",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mycosphaerella_fragariae_strawberry.jpg"
+      }
+    },
+    {
+      "id": "spinnmilben",
+      "name": "Spinnmilben",
+      "latin": "Tetranychus urticae",
+      "kind": "schaedling",
+      "severity": 3,
+      "plants": [
+        "cannabis",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "strawberry"
+      ],
+      "summary": "Winzige (0,5 mm), kaum sichtbare Milben, die auf der Blattunterseite saugen. Bei Wärme (über 25 °C) und trockener Luft vermehren sie sich explosionsartig – innerhalb von zwei Wochen können Pflanzen kahl sein.",
+      "symptoms": [
+        "Feine, helle Sprenkel (Stippling) auf den Blättern, später Blätter gelb-bronzefarben",
+        "Feine Gespinste zwischen Blattadern, Triebspitzen und Blüten",
+        "Mit der Lupe: winzige gelblich-grüne bis rote Punkte, die sich bewegen",
+        "Blätter fallen ab, Pflanze stagniert",
+        "Befall oft zuerst an den wärmsten Stellen unter der Lampe"
+      ],
+      "causes": [
+        "Warme, trockene Luft (Luftfeuchte unter 50 %)",
+        "Einschleppen durch Kleidung, Stecklinge oder neue Pflanzen",
+        "Gestresste Pflanzen"
+      ],
+      "treatment": [
+        "Pflanzen mit Wasser abbrausen (Unterseite), Luftfeuchte erhöhen (Vegetation: 60 %)",
+        "Raubmilben (Phytoseiulus persimilis, Amblyseius) – am wirksamsten und unbedenklich, auch in der Blüte",
+        "Neem- oder Rapsöl-Spritzungen in der Vegetation (alle 3–5 Tage, 3×), nicht in der Blüte",
+        "Kaliseife (Schmierseife)-Lösung, abends sprühen",
+        "Starke Befallsherde ausschneiden, Raum gründlich reinigen"
+      ],
+      "prevention": [
+        "Neue Pflanzen 2 Wochen separat halten (Quarantäne)",
+        "Regelmäßig mit Lupe (60×) die Blattunterseiten prüfen",
+        "Raumklima: Luftfeuchte nicht dauerhaft unter 40 %",
+        "Kleidung wechseln nach Kontakt mit befallenen Pflanzen",
+        "Vorbeugend Raubmilben einsetzen"
+      ],
+      "image": "img/diseases/spinnmilben.jpg",
+      "imageCredit": {
+        "author": "Gilles San Martin",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tetranychus_urticae_with_silk_threads.jpg"
+      }
+    },
+    {
+      "id": "thripse",
+      "name": "Thripse (Fransenflügler)",
+      "latin": "Frankliniella occidentalis",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "cannabis",
+        "pepper",
+        "chili",
+        "cucumber",
+        "strawberry",
+        "lettuce",
+        "tomato"
+      ],
+      "summary": "Winzige, schlanke Insekten (1–2 mm), die Pflanzenzellen aussaugen und Viren (z. B. Tomatenbronzefleckenvirus) übertragen können.",
+      "symptoms": [
+        "Silbrig glänzende Streifen und Flecken auf den Blättern",
+        "Schwarze Kotpunkte auf der Blattunterseite",
+        "Verkrüppelte, wellige neue Blätter und Blüten",
+        "Bei Früchten: silberne Narben, Verformungen",
+        "Kleine, schlanke, bewegliche Insekten an Blüten und Blättern"
+      ],
+      "causes": [
+        "Eintrag mit neuen Pflanzen oder durch offene Fenster",
+        "Trockene, warme Raumluft",
+        "Fehlende Nützlinge im Gewächshaus"
+      ],
+      "treatment": [
+        "Blaue Klebetafeln zur Überwachung und Reduktion",
+        "Raubmilben (Amblyseius cucumeris) und Nematoden (Steinernema feltiae) im Substrat",
+        "Neem- oder Kaliseifen-Spritzung auf Blattunterseiten (wiederholen)",
+        "Befallene Blüten und Blätter entfernen",
+        "Luftfeuchte erhöhen"
+      ],
+      "prevention": [
+        "Klebetafeln früh aufhängen, Fliegengitter an Fenstern",
+        "Neue Pflanzen kontrollieren",
+        "Nützlinge vorbeugend ausbringen",
+        "Unkraut im Umfeld entfernen"
+      ],
+      "image": "img/diseases/thripse.jpg",
+      "imageCredit": {
+        "author": "m.borden",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chili_thrips_damage.jpg"
+      }
+    },
+    {
+      "id": "blattlaeuse",
+      "name": "Blattläuse",
+      "latin": "Aphidoidea",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "lettuce",
+        "cabbage",
+        "carrot",
+        "potato",
+        "strawberry",
+        "cress",
+        "cannabis"
+      ],
+      "summary": "Saugende Insekten, die Pflanzensaft entziehen, Honigtau ausscheiden (Nährboden für Rußtaupilze) und Viren übertragen. Sie vermehren sich durch Jungfernzeugung sehr schnell.",
+      "symptoms": [
+        "Grüne, schwarze oder braune Läuse in Kolonien an Triebspitzen und Blattunterseiten",
+        "Klebriger Belag (Honigtau), später schwarzer Rußtau",
+        "Eingerollte, verkrümmte junge Blätter",
+        "Ameisen laufen auf der Pflanze (sie „melken“ die Läuse)",
+        "Weiße Häutungsreste auf den Blättern"
+      ],
+      "causes": [
+        "Warme, windstille Witterung",
+        "Zu viel Stickstoff (weiches Gewebe)",
+        "Eingeschleppte Pflanzen, Ameisen"
+      ],
+      "treatment": [
+        "Mit scharfem Wasserstrahl abspritzen",
+        "Schmierseifen-Lösung (1–2 %) oder Neemöl",
+        "Nützlinge fördern: Marienkäfer, Florfliegenlarven, Schlupfwespen",
+        "Befallene Triebspitzen abschneiden",
+        "Ameisen fernhalten (Leimring)"
+      ],
+      "prevention": [
+        "Regelmäßig Triebspitzen kontrollieren",
+        "Stickstoff nicht überdüngen",
+        "Nützlinge fördern (Blühstreifen, Insektenhotel)",
+        "Mischkultur mit Kapuzinerkresse, Lavendel"
+      ],
+      "image": "img/diseases/blattlaeuse.jpg",
+      "imageCredit": {
+        "author": "GeorgJander",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Corn_leaf_aphids_(Rhopalosiphum_maidis)_on_maize_(Zea_mays).jpg"
+      }
+    },
+    {
+      "id": "weisse-fliege",
+      "name": "Weiße Fliege",
+      "latin": "Trialeurodes vaporariorum",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "cannabis",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "cabbage"
+      ],
+      "summary": "Kleine weiße Insekten (1–2 mm), die auf Blattunterseiten sitzen und beim Berühren aufflattern. Wie Blattläuse saugen sie Saft und scheiden Honigtau aus.",
+      "symptoms": [
+        "Schwarm kleiner weißer Fliegen beim Berühren",
+        "Winzige weißliche Larven (Schildläuse-ähnlich) an der Blattunterseite",
+        "Klebriger Honigtau, Rußtau auf Blättern",
+        "Gelbe, welke Blätter, Wachstumsstörung"
+      ],
+      "causes": [
+        "Warme, geschützte Räume (Gewächshaus)",
+        "Eingeschleppte Pflanzen",
+        "Überdüngung"
+      ],
+      "treatment": [
+        "Gelbtafeln aufhängen",
+        "Schlupfwespen (Encarsia formosa), Raubwanzen (Macrolophus)",
+        "Neem- oder Kaliseifen-Spritzung (Unterseiten)",
+        "Stark befallene Blätter entfernen"
+      ],
+      "prevention": [
+        "Gelbtafeln früh einsetzen",
+        "Fliegengitter, neue Pflanzen kontrollieren",
+        "Nützlinge vorbeugend ausbringen",
+        "Pflanzenreste entfernen"
+      ],
+      "image": "img/diseases/weisse-fliege.jpg",
+      "imageCredit": {
+        "author": "unbekannt",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Silverleaf_whitefly.jpg"
+      }
+    },
+    {
+      "id": "trauermuecken",
+      "name": "Trauermücken",
+      "latin": "Bradysia spp.",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "cannabis",
+        "cress",
+        "lettuce",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "cabbage"
+      ],
+      "summary": "Kleine schwarze Mücken, deren Larven in feuchter Erde leben und feine Wurzeln und Keimlinge fressen. Typische Probleme in Anzuchtschalen und bei Indoor-Pflanzen.",
+      "symptoms": [
+        "Kleine dunkle Mücken (2–4 mm) fliegen aus der Erde auf, krabbeln über die Oberfläche",
+        "Weißliche Larven mit schwarzem Kopf in der Erde",
+        "Keimlinge und Jungpflanzen kümmern, welken",
+        "Wurzeln sind abgefressen, Pflanze lässt sich leicht herausziehen"
+      ],
+      "causes": [
+        "Dauerfeuchte Erde, organische Zusätze (Kompost)",
+        "Verunreinigte Blumenerde",
+        "Eingeschleppte Mücken über Fenster"
+      ],
+      "treatment": [
+        "Gelbtafeln gegen erwachsene Mücken",
+        "Nematoden (Steinernema feltiae) oder Bacillus thuringiensis israelensis (BTI) ins Gießwasser",
+        "Erdoberfläche abtrocknen lassen, Sandschicht aufbringen",
+        "Raubmilben (Hypoaspis) im Substrat"
+      ],
+      "prevention": [
+        "Nicht zu feucht gießen",
+        "Sterile Anzuchterde",
+        "Gelbtafeln bereits bei der Anzucht",
+        "Substrat abdecken"
+      ],
+      "image": "img/diseases/trauermuecken.jpg",
+      "imageCredit": {
+        "author": "James K. Lindsey",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bradysia.praecox.-.lindsey.jpg"
+      }
+    },
+    {
+      "id": "schnecken",
+      "name": "Schnecken",
+      "latin": "Arion / Deroceras",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "lettuce",
+        "cabbage",
+        "strawberry",
+        "cucumber",
+        "potato",
+        "carrot",
+        "tomato",
+        "cress"
+      ],
+      "summary": "Nacktschnecken fressen nachts an jungen Blättern, Früchten und Keimlingen und können ganze Beete kahl fressen.",
+      "symptoms": [
+        "Unregelmäßige Fraßlöcher in Blättern und Früchten",
+        "Silberne Schleimspuren",
+        "Abgefressene Jungpflanzen über Nacht",
+        "Fraß besonders bei feuchtem Wetter"
+      ],
+      "causes": [
+        "Feuchtes Wetter, dichter Mulch",
+        "Versteckmöglichkeiten (Bretter, Laubhaufen)",
+        "Kein Fressfeinde (Igel, Laufkäfer, Enten)"
+      ],
+      "treatment": [
+        "Abends oder morgens absammeln",
+        "Schneckenkorn mit Eisen-III-Phosphat (unbedenklich für Haustiere)",
+        "Schneckenzaun, Kupferband an Hochbeeten",
+        "Bierfallen (wirken umstritten)",
+        "Nematoden (Phasmarhabditis) gießen"
+      ],
+      "prevention": [
+        "Morgens statt abends gießen",
+        "Nützlinge fördern (Igel, Laufkäfer)",
+        "Jungpflanzen schützen",
+        "Mulch nur dünn, Verstecke beseitigen"
+      ],
+      "image": "img/diseases/schnecken.jpg",
+      "imageCredit": {
+        "author": "Robert Flogaus-Faust",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Arion_ater_RF.jpg"
+      }
+    },
+    {
+      "id": "kohlweissling",
+      "name": "Kohlweißling",
+      "latin": "Pieris brassicae / rapae",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "cabbage",
+        "cress"
+      ],
+      "summary": "Der Falter legt gelbe Eier unter die Blätter; die gefräßigen Raupen kahlfressen Kohlpflanzen innerhalb weniger Tage.",
+      "symptoms": [
+        "Gelbe Eigelege an der Blattunterseite",
+        "Grüne bis gelb-schwarze Raupen, die in Gruppen fressen",
+        "Große Löcher in Blättern, nur Blattrippen bleiben",
+        "Schwarzer Raupenkot in den Köpfen"
+      ],
+      "causes": [
+        "Weiße Falter im Sommer (zwei Generationen)",
+        "Ungeschützte Kohlpflanzen",
+        "Fehlende Nützlinge"
+      ],
+      "treatment": [
+        "Eier und Raupen absammeln",
+        "Bacillus thuringiensis (BT) spritzen",
+        "Kulturschutznetz sofort aufspannen",
+        "Befallene Blätter entfernen"
+      ],
+      "prevention": [
+        "Kulturschutznetz (Maschenweite < 1,5 mm) von Beginn an",
+        "Mischkultur mit Tomate/Sellerie",
+        "Nützlinge (Schlupfwespen) fördern",
+        "Beet kontrollieren"
+      ],
+      "image": "img/diseases/kohlweissling.jpg",
+      "imageCredit": {
+        "author": "Didier Descouens",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pieris_brassicae_(caterpillar).jpg"
+      }
+    },
+    {
+      "id": "kohlhernie",
+      "name": "Kohlhernie",
+      "latin": "Plasmodiophora brassicae",
+      "kind": "pilz",
+      "severity": 3,
+      "plants": [
+        "cabbage"
+      ],
+      "summary": "Schleimpilzartiger Erreger, der Wurzeln zu keulenförmigen Gallen anschwellen lässt. Er überlebt bis zu 20 Jahre im Boden.",
+      "symptoms": [
+        "Pflanzen welken bei Hitze trotz Gießen",
+        "Blätter gelb-violett, Wachstumsstockung",
+        "Wurzeln mit dicken, knotigen Wucherungen (Hernie)",
+        "Kopf bleibt klein"
+      ],
+      "causes": [
+        "Saure, nasse Böden (pH unter 6,5)",
+        "Verseuchte Jungpflanzen oder Erde",
+        "Zu enge Kohl-Fruchtfolge"
+      ],
+      "treatment": [
+        "Befallene Pflanzen samt Wurzeln entfernen und entsorgen (nicht kompostieren)",
+        "Boden aufkalken (pH 7,2–7,5)",
+        "Eine Bekämpfung im Boden ist nicht möglich"
+      ],
+      "prevention": [
+        "Mindestens 5–7 Jahre keine Kreuzblütler an derselben Stelle",
+        "Resistente Kohlsorten",
+        "Gesunde Jungpflanzen, Werkzeug und Schuhe säubern",
+        "Boden-pH regelmäßig messen und kalken"
+      ],
+      "image": "img/diseases/kohlhernie.jpg",
+      "imageCredit": {
+        "author": "Rasbak",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Knolvoet_bij_bloemkool_(Plasmodiophora_brassicae_on_cauliflower).jpg"
+      }
+    },
+    {
+      "id": "moehrenfliege",
+      "name": "Möhrenfliege",
+      "latin": "Chamaepsila rosae",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "carrot"
+      ],
+      "summary": "Die Larven fressen Gänge in die Möhrenwurzeln. Die Fliege wird durch den Möhrengeruch angelockt.",
+      "symptoms": [
+        "Rostbraune Fraßgänge in den Möhren",
+        "Laub verfärbt sich rötlich-gelb und welkt",
+        "Wurzeln faulen, Möhren bleiben klein",
+        "Kleine weiße Maden in den Gängen"
+      ],
+      "causes": [
+        "Zwei bis drei Generationen pro Jahr",
+        "Ausdünnen oder Hacken setzt Duft frei",
+        "Fehlende Netze"
+      ],
+      "treatment": [
+        "Befallene Möhren entfernen",
+        "Frühzeitig Kulturschutznetz",
+        "Nützlinge (Laufkäfer) fördern",
+        "Befallsfreie Stelle für Neusaat wählen"
+      ],
+      "prevention": [
+        "Kulturschutznetz direkt nach der Aussaat",
+        "Mischkultur mit Zwiebel/Lauch",
+        "Spät säen (Mitte Mai)",
+        "Beim Ausdünnen abends arbeiten"
+      ],
+      "image": "img/diseases/moehrenfliege.jpg",
+      "imageCredit": {
+        "author": "Emanuele Santarelli",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chamaepsila_rosae_234649306.jpg"
+      }
+    },
+    {
+      "id": "kartoffelkaefer",
+      "name": "Kartoffelkäfer",
+      "latin": "Leptinotarsa decemlineata",
+      "kind": "schaedling",
+      "severity": 2,
+      "plants": [
+        "potato",
+        "tomato"
+      ],
+      "summary": "Gelb-schwarz gestreifter Käfer, dessen Larven (rot, dick) die Blätter von Kartoffeln fressen.",
+      "symptoms": [
+        "Kahlfraß an Blättern",
+        "Orangefarbene Eigelege an Blattunterseiten",
+        "Rote bis orange Larven mit schwarzen Punktreihen",
+        "Pflanzen sterben bei starkem Befall ab"
+      ],
+      "causes": [
+        "Käfer überwintert im Boden",
+        "Warme Frühlingstemperaturen",
+        "Kartoffelanbau in Nachbarschaft"
+      ],
+      "treatment": [
+        "Käfer und Larven absammeln",
+        "Eigelege zerdrücken",
+        "Neem- oder BT-tenebrionis-Präparate",
+        "Kulturschutznetz"
+      ],
+      "prevention": [
+        "Abdecken nach dem Pflanzen",
+        "Fruchtfolge, Abstand zum Vorjahresfeld",
+        "Stroh mulchen"
+      ],
+      "image": "img/diseases/kartoffelkaefer.jpg",
+      "imageCredit": {
+        "author": "Scott Bauer, USDA ARS",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Colorado_potato_beetle.jpg"
+      }
+    },
+    {
+      "id": "mosaikvirus",
+      "name": "Mosaikvirus",
+      "latin": "Tobamovirus / Gurkenmosaikvirus",
+      "kind": "virus",
+      "severity": 3,
+      "plants": [
+        "cucumber",
+        "tomato",
+        "pepper",
+        "chili",
+        "lettuce"
+      ],
+      "summary": "Virus, das sich durch Berührung, Werkzeug und Insekten verbreitet. Es verursacht mosaikartige Verfärbungen. Eine Heilung ist nicht möglich.",
+      "symptoms": [
+        "Hell- und dunkelgrünes Mosaik auf den Blättern",
+        "Gekräuselte, verformte oder fadenförmige Blätter",
+        "Früchte klein, höckerig, fleckig",
+        "Gestauchter Wuchs"
+      ],
+      "causes": [
+        "Übertragung durch Hände, Werkzeug, Blattläuse",
+        "Infizierte Samen oder Jungpflanzen",
+        "Tabakrauch (TMV auf Zigaretten)"
+      ],
+      "treatment": [
+        "Befallene Pflanzen sofort entfernen und im Hausmüll entsorgen",
+        "Hände und Werkzeug mit Seife/Alkohol reinigen",
+        "Blattläuse bekämpfen (Überträger)",
+        "Keine Heilmittel verfügbar"
+      ],
+      "prevention": [
+        "Resistente Sorten und gesundes Saatgut",
+        "Hygiene: Hände waschen nach Raucherpausen, Werkzeug desinfizieren",
+        "Blattläuse frühzeitig bekämpfen",
+        "Fruchtfolge einhalten"
+      ],
+      "image": "img/diseases/mosaikvirus.jpg",
+      "imageCredit": {
+        "author": "DieterO",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Gurkenmosaikvirus.JPG"
+      }
+    },
+    {
+      "id": "kartoffelschorf",
+      "name": "Kartoffelschorf",
+      "latin": "Streptomyces scabies",
+      "kind": "bakterie",
+      "severity": 1,
+      "plants": [
+        "potato",
+        "carrot"
+      ],
+      "summary": "Bodenbakterium, das raue, korkige Flecken auf der Schale verursacht. Optisch störend, Knollen sind essbar.",
+      "symptoms": [
+        "Raue, korkige Flecken oder Risse auf der Schale",
+        "Oft flach oder erhaben",
+        "Knolleninneres meist gesund",
+        "Lagerfähigkeit leicht vermindert"
+      ],
+      "causes": [
+        "Trockener Boden während der Knollenbildung",
+        "Hoher pH (über 6,5), frischer Kalk",
+        "Zu enge Kartoffel-Fruchtfolge"
+      ],
+      "treatment": [
+        "Befallene Knollen großzügig schälen",
+        "Gleichmäßig wässern in der Knollenbildung",
+        "Eine direkte Bekämpfung gibt es nicht"
+      ],
+      "prevention": [
+        "Resistente Sorten wählen",
+        "pH-Wert bei 5,0–6,0 halten (kein Kalk vor Kartoffeln)",
+        "Fruchtfolge 3–4 Jahre",
+        "Gründüngung (Senf) einarbeiten"
+      ],
+      "image": "img/diseases/kartoffelschorf.jpg",
+      "imageCredit": {
+        "author": "JasonG1313",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Streptomyces_Scabies.jpg"
+      }
+    },
+    {
+      "id": "stickstoffmangel",
+      "name": "Stickstoffmangel",
+      "latin": "N-Mangel",
+      "kind": "mangel",
+      "severity": 1,
+      "plants": [
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "lettuce",
+        "cabbage",
+        "carrot",
+        "potato",
+        "strawberry",
+        "cress",
+        "cannabis"
+      ],
+      "summary": "Stickstoff ist der Baustein für Eiweiß und Blattgrün. Fehlt er, wird die Pflanze blass und wächst langsam – häufig in der Blütephase bei Cannabis (leichter Mangel ist dort normal), aber auch bei Starkzehrern wie Tomate, Gurke und Kohl.",
+      "symptoms": [
+        "Untere, ältere Blätter werden gleichmäßig hellgrün bis gelb",
+        "Gelbfärbung wandert von unten nach oben",
+        "Langsames, mickriges Wachstum",
+        "Blätter fallen früh ab",
+        "Dünne Stängel"
+      ],
+      "causes": [
+        "Zu wenig Düngung, ausgewaschenes Substrat",
+        "pH-Wert außerhalb des Bereichs (6,0–6,5), Nährstoffe nicht verfügbar",
+        "Bei Cannabis: Spülen/Spätblüte (kontrolliertes Ausbleichen ist gewollt)",
+        "Kalte Wurzeln"
+      ],
+      "treatment": [
+        "pH-Wert prüfen und korrigieren",
+        "Stickstoffbetont düngen (N-Dünger, Brennnesseljauche, Hornspäne)",
+        "Dosierung langsam steigern, EC kontrollieren",
+        "Nur in der Wachstumsphase gegensteuern, in der späten Blüte Mangel tolerieren"
+      ],
+      "prevention": [
+        "Düngeplan nach Phase einhalten",
+        "Substrat mit organischem Dünger anreichern",
+        "pH und EC im Gießwasser messen",
+        "Regelmäßig leicht düngen statt selten viel"
+      ],
+      "image": "img/diseases/stickstoffmangel.jpg",
+      "imageCredit": {
+        "author": "Rasbak",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Phaseolus_vulgaris_nitrogen_deficiency.jpg"
+      }
+    },
+    {
+      "id": "calcium-magnesium-mangel",
+      "name": "Calcium-/Magnesiummangel",
+      "latin": "Ca-/Mg-Mangel",
+      "kind": "mangel",
+      "severity": 2,
+      "plants": [
+        "cannabis",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "strawberry"
+      ],
+      "summary": "Calcium stärkt Zellwände, Magnesium ist Zentralatom im Blattgrün. Beide Mängel treten häufig bei Coco, Hydro und weichem Wasser (Osmose) auf.",
+      "symptoms": [
+        "Magnesium: ältere Blätter vergilben zwischen den Adern, Adern bleiben grün (Marmorierung)",
+        "Calcium: kleine rostbraune Flecken, Blattspitzen krümmen und sterben ab",
+        "Neue Blätter verkrüppelt",
+        "Calcium: braune Flecken an Triebspitzen, Früchte mit Fäule",
+        "Blattränder rollen sich ein"
+      ],
+      "causes": [
+        "Weiches Wasser ohne Ca/Mg (Osmose, Regenwasser)",
+        "Zu hoher Kaliumgehalt blockiert Ca/Mg",
+        "pH zu niedrig (< 6,0 Erde)",
+        "Coco-Substrat nicht gepuffert"
+      ],
+      "treatment": [
+        "Cal-Mag-Dünger (0,5–1 ml/l) zufügen",
+        "pH korrigieren (Erde: 6,0–6,5; Coco/Hydro: 5,7–6,2)",
+        "Magnesium: Bittersalz (1 g/l) als Blattdüngung oder Gießen",
+        "Düngung neu ausgleichen, ggf. Spülen"
+      ],
+      "prevention": [
+        "Osmosewasser immer mit Cal-Mag aufbereiten",
+        "Coco vor Gebrauch puffern",
+        "EC und pH regelmäßig messen",
+        "Gleichmäßige Düngung"
+      ],
+      "image": "img/diseases/calcium-magnesium-mangel.jpg",
+      "imageCredit": {
+        "author": "Agronom",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Maize_of_magnesium_deficiency,_symptoms_on_leaves.jpg"
+      }
+    },
+    {
+      "id": "naehrstoffbrand",
+      "name": "Nährstoffbrand (Überdüngung)",
+      "latin": "Nutrient burn",
+      "kind": "mangel",
+      "severity": 2,
+      "plants": [
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "lettuce",
+        "cabbage",
+        "carrot",
+        "potato",
+        "strawberry",
+        "cress",
+        "cannabis"
+      ],
+      "summary": "Zu hohe Düngerkonzentration verätzt Wurzeln und Blätter. Besonders häufig bei Cannabis, wenn Dünger nach Herstellerangabe 1:1 gegeben wird.",
+      "symptoms": [
+        "Verbrannte, braune, trockene Blattspitzen (zunächst gelb-braun)",
+        "Dunkelgrüne, steife, nach unten gebogene („Klauen“) Blätter",
+        "Blätter wirken glänzend und fest",
+        "Verlangsamtes Wachstum, später Blattverlust",
+        "Salzablagerungen an der Erdoberfläche"
+      ],
+      "causes": [
+        "Zu hohe EC (> 2,0–2,2 mS bei Cannabis in der Blüte)",
+        "Zu häufiges Düngen",
+        "Salzansammlung im Topf",
+        "Hohe Temperaturen verstärken den Effekt"
+      ],
+      "treatment": [
+        "Substrat spülen (mit dem 2–3fachen Topfvolumen pH-korrigiertes Wasser)",
+        "Düngermenge um 25–50 % reduzieren",
+        "EC im Abfluss messen",
+        "Beschädigte Spitzen können abgeschnitten werden, erholen sich aber nicht"
+      ],
+      "prevention": [
+        "Mit halber Herstellerdosierung starten",
+        "EC-Messgerät benutzen",
+        "Alle 4–6 Wochen mit reinem Wasser spülen",
+        "Auf Dünger-Unverträglichkeiten achten"
+      ]
+    },
+    {
+      "id": "ph-lockout",
+      "name": "pH-Problem / Nährstoffblockade",
+      "latin": "Nährstoff-Lockout",
+      "kind": "mangel",
+      "severity": 2,
+      "plants": [
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "lettuce",
+        "cabbage",
+        "carrot",
+        "potato",
+        "strawberry",
+        "cress",
+        "cannabis"
+      ],
+      "summary": "Liegt der pH-Wert außerhalb des idealen Bereichs, kann die Pflanze Nährstoffe nicht aufnehmen, obwohl sie vorhanden sind. Das führt zu gemischten, scheinbar unerklärlichen Mangelerscheinungen.",
+      "symptoms": [
+        "Gleichzeitig mehrere Mangelsymptome (gelbe Blätter, braune Flecken, violette Stängel)",
+        "Rostfarbene Flecken auf Blättern",
+        "Neue Blätter krumm und gelb",
+        "Düngergaben bringen keine Besserung"
+      ],
+      "causes": [
+        "Falscher pH des Gießwassers (nicht gemessen)",
+        "Hartes Leitungswasser (hoher pH)",
+        "Veränderter pH im Substrat durch Dünger",
+        "Kalibrierung des pH-Messgeräts fehlt"
+      ],
+      "treatment": [
+        "pH-Messgerät kalibrieren (Pufferlösung)",
+        "Gießwasser auf pH 6,0–6,5 (Erde) bzw. 5,7–6,2 (Coco/Hydro) einstellen",
+        "Substrat mit pH-korrigiertem Wasser spülen",
+        "Nach 1–2 Wochen erneut messen"
+      ],
+      "prevention": [
+        "pH und EC bei jedem Gießen messen",
+        "pH-Down/Up bereithalten",
+        "Messgeräte regelmäßig kalibrieren",
+        "Mess-Werte im Protokoll der App eintragen"
+      ],
+      "image": "img/diseases/ph-lockout.jpg",
+      "imageCredit": {
+        "author": "Eiku en exil",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chlorose_ferrique_sur_Citrus_aurantium.jpg"
+      }
+    },
+    {
+      "id": "licht-hitzestress",
+      "name": "Lichtbrand & Hitzestress",
+      "latin": "Light burn / Heat stress",
+      "kind": "umwelt",
+      "severity": 2,
+      "plants": [
+        "cannabis",
+        "pepper",
+        "chili",
+        "tomato",
+        "cucumber",
+        "lettuce",
+        "cress"
+      ],
+      "summary": "Zu starkes Licht oder zu hohe Temperaturen schädigen die Pflanze direkt. Besonders Cannabis unter LED-Lampen und Kresse/Salat bei Sonneneinstrahlung sind betroffen.",
+      "symptoms": [
+        "Bleichung und gelb-weiße Flecken an den obersten Blättern",
+        "Blattränder rollen sich nach oben („Kanu“)",
+        "Verbrannte, trockene Spitzen der Triebe",
+        "Blüten bleichen aus, Pflanze wirkt gestresst",
+        "Salat/Kresse: „schießt“ oder verbrennt am Fenster"
+      ],
+      "causes": [
+        "Lampe zu nah an der Pflanze",
+        "Raumtemperatur über 30 °C",
+        "Sonnenbrand im Gewächshaus oder auf der Fensterbank",
+        "Zu lange Lichtdauer"
+      ],
+      "treatment": [
+        "Abstand der Lampe vergrößern (Handtest: Handrücken 30 Sekunden)",
+        "Dimmen oder Lichtleistung reduzieren",
+        "Abluft verstärken, Temperatur auf 22–26 °C",
+        "Im Gewächshaus Schattiernetz einsetzen"
+      ],
+      "prevention": [
+        "Abstand-Tabellen des Lampenherstellers beachten",
+        "Temperatur an der Pflanzenspitze messen, nicht am Boden",
+        "Pflanzen langsam an starkes Licht gewöhnen",
+        "Beschatten im Hochsommer"
+      ],
+      "image": "img/diseases/licht-hitzestress.jpg",
+      "imageCredit": {
+        "author": "Schlaghecken Josef",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Paprika_Sonnenbrand-4-Schlaghecken.jpg"
+      }
+    },
+    {
+      "id": "zwitter",
+      "name": "Hermaphroditen / Zwitter",
+      "latin": "Cannabis-Stressgeschlecht",
+      "kind": "umwelt",
+      "severity": 3,
+      "plants": [
+        "cannabis"
+      ],
+      "summary": "Cannabis-Pflanzen bilden bei Stress männliche Pollensäcke („Bananen“). Der Pollen befruchtet die Blüten und mindert die Qualität – Samen im Ergebnis.",
+      "symptoms": [
+        "Gelbe, bananenförmige Staubblätter in den Blüten",
+        "Pollensäcke („Nanner“) zwischen den Blüten",
+        "Samen in den Blüten",
+        "Stress-Situation unmittelbar zuvor"
+      ],
+      "causes": [
+        "Lichtstress durch Lichtlecks in der Dunkelphase",
+        "Hitzestress, Wassermangel, mechanische Verletzung",
+        "Genetik schwacher Sorten",
+        "Zu später Lichtwechsel"
+      ],
+      "treatment": [
+        "Pollensäcke frühzeitig entfernen (Pinzette), Pflanze isolieren",
+        "Bei starkem Befall: Pflanze entfernen, damit Nachbarn nicht bestäubt werden",
+        "Stressoren beseitigen (Lichtlecks, Hitze)",
+        "Pflanzen nach Entfernen täglich kontrollieren"
+      ],
+      "prevention": [
+        "Stabile Genetik (feminisierte Qualitätssaat)",
+        "Lichtzyklus nie ohne Grund unterbrechen",
+        "Dunkelphase absolut dicht",
+        "Temperatur und Wasser konstant halten"
+      ],
+      "image": "img/diseases/zwitter.jpg",
+      "imageCredit": {
+        "author": "H. Zell",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_002.JPG"
+      }
+    },
+    {
+      "id": "schossen",
+      "name": "Schossen (vorzeitiges Blühen)",
+      "latin": "Bolting",
+      "kind": "umwelt",
+      "severity": 1,
+      "plants": [
+        "lettuce",
+        "cabbage",
+        "cress",
+        "carrot"
+      ],
+      "summary": "Bei Hitze, Langtag oder Trockenstress streckt sich der Stängel und die Pflanze bildet Blütenstände. Blätter werden bitter.",
+      "symptoms": [
+        "Stängel streckt sich, Salatköpfe öffnen sich",
+        "Blütentrieb in der Mitte",
+        "Blätter schmecken bitter",
+        "Wachstumsende der Rosette"
+      ],
+      "causes": [
+        "Hitze über 25 °C, lange Tage im Sommer",
+        "Trockenstress oder Wurzelverletzung",
+        "Zu frühe Aussaat im Frühjahr (Kälte, dann Wärme)",
+        "Ungeeignete Sorten"
+      ],
+      "treatment": [
+        "Sofort ernten und verwenden",
+        "Boden gleichmäßig feucht halten, mulchen",
+        "Beschatten",
+        "Nachsaat in kühleren Phasen"
+      ],
+      "prevention": [
+        "Schossfeste Sorten wählen",
+        "Aussaat zeitlich staffeln",
+        "Im Hochsommer halbschattig anbauen",
+        "Gleichmäßig gießen"
+      ],
+      "image": "img/diseases/schossen.jpg",
+      "imageCredit": {
+        "author": "unbekannt",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lettuce_in_bloom_after_bolting.jpeg"
+      }
+    },
+    {
+      "id": "trockenstress",
+      "name": "Trockenstress & Welke",
+      "latin": "Wassermangel",
+      "kind": "umwelt",
+      "severity": 1,
+      "plants": [
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "lettuce",
+        "cabbage",
+        "carrot",
+        "potato",
+        "strawberry",
+        "cress",
+        "cannabis"
+      ],
+      "summary": "Zu wenig Wasser lässt die Pflanze welken. Häufig bei kleinen Töpfen, Hitze oder vergessener Bewässerung. Die Verwechslung mit Überwässerung ist häufig.",
+      "symptoms": [
+        "Blätter hängen schlaff, Triebspitzen sinken",
+        "Topf ist leicht, Erde trocken und von der Wand gelöst",
+        "Blattränder trocken und knusprig",
+        "Nach dem Gießen erholt sich die Pflanze innerhalb von Stunden"
+      ],
+      "causes": [
+        "Zu seltenes Gießen",
+        "Zu kleine Töpfe, starkes Wurzelwerk",
+        "Hitze, trockene Luft, Zugluft",
+        "Hydrophobes Substrat (ausgetrocknetes Torfsubstrat)"
+      ],
+      "treatment": [
+        "Gründlich gießen, bei hydrophobem Substrat im Wasserbad tränken",
+        "Danach Gießrhythmus anpassen",
+        "Beschatten und kühlen",
+        "Pflanze nach dem Gießen beobachten"
+      ],
+      "prevention": [
+        "Topfgewicht prüfen (Hebeprobe)",
+        "Mulchen, Töpfe nicht zu klein wählen",
+        "Bewässerungsautomatik/Erinnerungen in der App nutzen"
+      ],
+      "image": "img/diseases/trockenstress.jpg",
+      "imageCredit": {
+        "author": "Jules Verne Times Two",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Wilting_bigleaf_hydrangea_(Hydrangea_macrophylla),_Ponte_de_Sor,_Portugal_(approx._GPS_location)_julesvernex2.jpg"
+      }
+    },
+    {
+      "id": "kaliummangel",
+      "name": "Kaliummangel",
+      "latin": "K-Mangel",
+      "kind": "mangel",
+      "severity": 2,
+      "plants": [
+        "cannabis",
+        "tomato",
+        "pepper",
+        "chili",
+        "cucumber",
+        "potato",
+        "strawberry"
+      ],
+      "summary": "Kalium steuert den Wasserhaushalt und die Fruchtqualität. Mangel zeigt sich zuerst an den Blatträndern älterer Blätter und tritt vor allem in der Blüte- und Fruchtphase auf, wenn der Bedarf steigt.",
+      "symptoms": [
+        "Blattränder älterer Blätter werden gelb, dann braun und trocken („verbrannt“)",
+        "Gelbe Zonen zwischen den Adern, Blattspitzen rollen sich ein",
+        "Schwache Stängel, Pflanze knickt leicht",
+        "Früchte reifen ungleichmäßig, bleiben klein oder schmecken fad",
+        "Bei Cannabis: Blüten bleiben locker, Ertrag sinkt"
+      ],
+      "causes": [
+        "Zu wenig Kalium im Dünger, besonders in Blüte und Fruchtreife",
+        "Zu viel Calcium, Magnesium oder Stickstoff verdrängt Kalium",
+        "Ausgewaschenes Substrat, pH außerhalb des Bereichs",
+        "Trockenheit oder Wurzelstress"
+      ],
+      "treatment": [
+        "Auf kaliumbetonten Dünger umstellen (z. B. Blüte-/Fruchtdünger, Kaliumsulfat, Komposttee, Bananenschalenjauche)",
+        "pH korrigieren (Erde 6,0–6,5), Substrat bei Bedarf spülen",
+        "Dosierung schrittweise steigern, EC kontrollieren",
+        "Stark geschädigte Blätter bleiben braun – nur auf neuen Zuwachs achten"
+      ],
+      "prevention": [
+        "Düngeplan nach Phase einhalten (Blüte/Frucht: mehr K)",
+        "Nicht einseitig mit Stickstoff überdüngen",
+        "Regelmäßig pH und EC messen",
+        "Gleichmäßig wässern"
+      ],
+      "image": "img/diseases/kaliummangel.jpg",
+      "imageCredit": {
+        "author": "Goldlocki",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomate_Blatt_Kalimangel.jpg"
+      }
+    }
+  ]
+}

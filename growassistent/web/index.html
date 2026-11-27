@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="de" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GrowAssistent</title>
+
+  <link rel="icon" href="./img/icon.png">
+
+  <!-- Alle Bibliotheken lokal (offline-fähig, auch in der Desktop-App):
+       Tailwind CSS Play-CDN 3.4.17 · Lucide 0.469.0 · Inter (Google Fonts) -->
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <script src="./vendor/tailwindcss.js"></script>
+  <script src="./tailwind.config.js"></script>
+  <script src="./vendor/lucide.min.js"></script>
+  <script src="./vendor/qrcode.js"></script>
+  <style>
+    /* Seitenleiste: nichts schrumpft weg, die ganze Leiste scrollt; Fuß klebt unten, wenn genug Platz ist */
+    #sidebar { overscroll-behavior: contain; max-width: 85vw; }
+    #sidebar > * { flex-shrink: 0; }
+    @media (max-height: 720px) {
+      #sidebar > div:first-child { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      #sidebar .nav-btn { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+      #sidebar > div:last-child { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    }
+    /* Aufklappbare Menügruppen */
+    .nav-group:not(.open) > .nav-children { display: none; }
+    .nav-group.open .nav-sub { display: none; }
+    .nav-chev svg { transition: transform 150ms; }
+    .nav-group.open .nav-chev svg { transform: rotate(180deg); }
+    /* Inhalt: Rasterkinder dürfen schrumpfen, Medien laufen nie über */
+    #view :is(.grid, .flex) > * { min-width: 0; }
+    #view img, #view video, #view canvas, #view svg { max-width: 100%; }
+    #view table { max-width: 100%; }
+    dialog { max-height: 100dvh; overflow-y: auto; max-width: calc(100vw - 1rem); }
+    /* Hilfe-Tab */
+    .help { overflow-wrap: anywhere; }
+    .help h3 { margin-top: 1.25rem; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    .help h4 { font-weight: 600; color: #0f172a; }
+    .help p, .help li { font-size: 0.875rem; line-height: 1.55; color: #475569; }
+    .help p { margin-top: 0.5rem; }
+    .help ul { margin-top: 0.5rem; list-style: disc; padding-left: 1.25rem; }
+    .help li { margin-top: 0.25rem; }
+    .help strong { color: #1e293b; }
+    .help code { border-radius: 0.25rem; background: #f1f5f9; padding: 0.05rem 0.35rem; font-size: 0.8rem; color: #334155; }
+    .help kbd { border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 0.3rem; background: #f8fafc; padding: 0 0.3rem; font-size: 0.75rem; color: #334155; }
+    .help .help-steps { list-style: none; padding: 0; margin-top: 1rem; }
+    .help .help-step { display: flex; gap: 0.9rem; margin-top: 1.1rem; }
+    .help .help-num { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: #16a34a; color: #fff; font-size: 0.85rem; font-weight: 700; display: grid; place-items: center; }
+    .help .help-step ul { margin-top: 0.4rem; }
+    .help .help-link { display: inline-flex; align-items: center; gap: 0.25rem; margin: 0.35rem 0.4rem 0 0; border-radius: 0.5rem; border: 1px solid #bbf7d0; background: #f0fdf4; padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 600; color: #15803d; }
+    .help .help-link:hover { background: #dcfce7; }
+    .help .help-tip, .help .help-note { margin-top: 0.9rem; border-radius: 0.75rem; padding: 0.65rem 0.9rem; }
+    .help .help-tip { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .help .help-note { background: #fffbeb; border: 1px solid #fde68a; }
+    .help .help-table { margin-top: 0.6rem; overflow-x: auto; }
+    .help table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .help th { text-align: left; padding: 0.4rem 0.75rem 0.4rem 0; font-size: 0.7rem; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #e2e8f0; }
+    .help td { padding: 0.45rem 0.75rem 0.45rem 0; vertical-align: top; color: #475569; border-bottom: 1px solid #f1f5f9; }
+  </style>
+</head>
+
+<body class="h-full bg-slate-50 font-sans text-slate-800 antialiased">
+  <div class="flex h-full overflow-hidden">
+
+    <!-- Mobile-Overlay -->
+    <div id="sidebar-overlay" data-action="toggle-sidebar" class="fixed inset-0 z-30 hidden bg-slate-900/40 lg:hidden"></div>
+
+    <!-- ============ Sidebar ============ -->
+    <aside id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto bg-leaf-950 text-leaf-50 transition-transform duration-200 lg:static lg:translate-x-0">
+      <div class="flex items-center gap-3 px-6 py-6">
+        <img src="./img/icon.png" alt="" class="h-10 w-10 rounded-xl">
+        <div>
+          <p class="text-lg font-bold leading-tight">GrowAssistent</p>
+          <p class="text-xs text-leaf-100/60">Dein Pflanzen-Tagebuch</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1 px-3" id="main-nav">
+        <button data-action="nav" data-view="dashboard" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium">
+          <i data-lucide="layout-dashboard" class="h-4 w-4"></i> Dashboard
+        </button>
+        <button data-action="nav" data-view="tasks" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium">
+          <i data-lucide="list-checks" class="h-4 w-4"></i> Aufgaben
+          <span id="nav-task-count" class="ml-auto hidden rounded-full bg-leaf-500 px-2 text-xs font-semibold text-white"></span>
+        </button>
+        <button data-action="nav" data-view="calendar" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium">
+          <i data-lucide="calendar-days" class="h-4 w-4"></i> Kalender
+        </button>
+        <div class="nav-group" data-group="places">
+          <div class="flex items-center">
+            <button data-action="nav" data-view="locations" class="nav-btn flex min-w-0 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium">
+              <i data-lucide="map-pin" class="h-4 w-4 shrink-0"></i>
+              <span class="min-w-0"><span class="block">Orte &amp; Licht</span><small class="nav-sub block truncate text-[11px] font-normal leading-tight text-leaf-100/45">Geräte · Automatisierung</small></span>
+            </button>
+            <button data-action="nav-group" data-group="places" class="nav-chev rounded-lg p-2 text-leaf-100/60 hover:bg-white/5 hover:text-white" aria-label="Unterpunkte ein-/ausklappen"><i data-lucide="chevron-down" class="h-4 w-4"></i></button>
+          </div>
+          <div class="nav-children ml-5 mt-1 space-y-1 border-l border-white/10 pl-2">
+          <button data-action="nav" data-view="devices" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium">
+            <i data-lucide="cpu" class="h-4 w-4"></i> Geräte
+          </button>
+          <button data-action="nav" data-view="automation" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium">
+            <i data-lucide="workflow" class="h-4 w-4"></i> Automatisierung
+          </button>
+          </div>
+        </div>
+        <div class="nav-group" data-group="catalogs" data-views="strains fertilizers substrates">
+          <button data-action="nav-group" data-group="catalogs" class="nav-head flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-leaf-100/70 hover:text-white">
+            <i data-lucide="library" class="h-4 w-4 shrink-0"></i>
+            <span class="min-w-0 flex-1"><span class="block">Kataloge</span><small class="nav-sub block truncate text-[11px] font-normal leading-tight text-leaf-100/45">Sorten · Dünger · Erden</small></span>
+            <span class="nav-chev p-0.5"><i data-lucide="chevron-down" class="h-4 w-4"></i></span>
+          </button>
+          <div class="nav-children ml-5 mt-1 space-y-1 border-l border-white/10 pl-2">
+          <button data-action="nav" data-view="strains" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium">
+            <i data-lucide="sprout" class="h-4 w-4"></i> Sorten
+          </button>
+          <button data-action="nav" data-view="fertilizers" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium">
+            <i data-lucide="flask-conical" class="h-4 w-4"></i> Dünger
+          </button>
+          <button data-action="nav" data-view="substrates" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium">
+            <i data-lucide="mountain" class="h-4 w-4"></i> Erden
+          </button>
+          </div>
+        </div>
+        <button data-action="nav" data-view="harvests" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium">
+          <i data-lucide="scale" class="h-4 w-4"></i> Ernten
+        </button>
+        <button data-action="nav" data-view="ai" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium">
+          <i data-lucide="bot" class="h-4 w-4"></i> KI-Assistent
+        </button>
+        <button data-action="nav" data-view="diseases" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium">
+          <i data-lucide="bug" class="h-4 w-4"></i> Krankheiten
+        </button>
+        <button data-action="nav" data-view="guide" class="nav-btn flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium">
+          <i data-lucide="book-open" class="h-4 w-4"></i> Regelwerk
+        </button>
+      </nav>
+
+      <div class="mt-6 px-6 pb-4">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-leaf-100/50">Meine Pflanzen</p>
+        <ul id="sidebar-types" class="space-y-1 text-sm"></ul>
+      </div>
+
+      <div class="mt-auto space-y-2 border-t border-white/10 px-6 py-5 text-sm">
+        <div class="nav-group" data-group="settings">
+          <div class="flex items-center gap-2">
+            <button data-action="nav" data-view="settings" class="foot-btn flex min-w-0 flex-1 items-center gap-2 text-left text-leaf-100/70 hover:text-white">
+              <i data-lucide="settings" class="h-4 w-4 shrink-0"></i>
+              <span class="min-w-0"><span class="block">Einstellungen</span><small class="nav-sub block truncate text-[11px] leading-tight text-leaf-100/40">Backup exportieren · importieren</small></span>
+            </button>
+            <button data-action="nav-group" data-group="settings" class="nav-chev rounded p-1 text-leaf-100/60 hover:bg-white/5 hover:text-white" aria-label="Unterpunkte ein-/ausklappen"><i data-lucide="chevron-down" class="h-4 w-4"></i></button>
+          </div>
+          <div class="nav-children ml-2 mt-2 space-y-2 border-l border-white/10 pl-3">
+            <button data-action="export" class="flex w-full items-center gap-2 text-leaf-100/70 hover:text-white">
+              <i data-lucide="download" class="h-4 w-4"></i> Backup exportieren
+            </button>
+            <button data-action="import-backup" class="flex w-full items-center gap-2 text-leaf-100/70 hover:text-white">
+              <i data-lucide="upload" class="h-4 w-4"></i> Backup importieren
+            </button>
+            <input type="file" accept="application/json,.json" data-change="import" class="hidden">
+          </div>
+        </div>
+        <button data-action="nav" data-view="upgrade" class="flex w-full items-center gap-2 text-leaf-100/70 hover:text-white">
+          <i data-lucide="rocket" class="h-4 w-4"></i> Upgrade
+        </button>
+        <button data-action="nav" data-view="help" class="flex w-full items-center gap-2 text-leaf-100/70 hover:text-white">
+          <i data-lucide="circle-help" class="h-4 w-4"></i> Hilfe &amp; Anleitung
+        </button>
+        <button data-action="nav" data-view="about" class="flex w-full items-center gap-2 text-leaf-100/70 hover:text-white">
+          <i data-lucide="info" class="h-4 w-4"></i> Info &amp; Lizenzen
+        </button>
+        <button data-action="nav" data-view="imprint" class="foot-btn flex w-full items-center gap-2 text-leaf-100/70 hover:text-white">
+          <i data-lucide="scroll-text" class="h-4 w-4"></i> Impressum
+        </button>
+        <p id="storage-note" class="pt-2 text-xs text-leaf-100/40">Daten bleiben lokal auf diesem Gerät.</p>
+      </div>
+    </aside>
+
+    <!-- ============ Hauptbereich ============ -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/80 px-4 py-4 backdrop-blur md:px-8" style="padding-top: max(1rem, env(safe-area-inset-top))">
+        <button data-action="toggle-sidebar" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Menü">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+        <div class="min-w-0">
+          <h1 id="view-title" class="truncate text-xl font-bold text-slate-900">Dashboard</h1>
+          <p id="today-label" class="text-sm text-slate-500"></p>
+        </div>
+        <button data-action="open-add"
+          class="ml-auto flex shrink-0 items-center gap-2 rounded-xl bg-leaf-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-leaf-700">
+          <i data-lucide="plus" class="h-4 w-4"></i><span class="hidden sm:inline">Pflanze hinzufügen</span>
+        </button>
+      </header>
+
+      <div id="update-banner" class="hidden"></div>
+      <div id="hub-banner" class="hidden"></div>
+
+      <main id="view" class="flex-1 overflow-y-auto px-4 py-6 pb-24 md:px-8 lg:pb-6"></main>
+
+      <!-- Untere Tab-Leiste (nur Handy-Breite) -->
+      <nav id="bottom-nav" class="fixed inset-x-0 bottom-0 z-30 flex border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden" style="padding-bottom: env(safe-area-inset-bottom)" aria-label="Hauptnavigation">
+        <button data-action="nav" data-view="dashboard" class="bnav-btn flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium"><i data-lucide="layout-dashboard" class="h-5 w-5"></i>Start</button>
+        <button data-action="nav" data-view="tasks" class="bnav-btn relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium"><i data-lucide="list-checks" class="h-5 w-5"></i>Aufgaben<span id="bnav-task-count" class="absolute right-[22%] top-1 hidden rounded-full bg-leaf-600 px-1.5 text-[10px] font-semibold text-white"></span></button>
+        <button data-action="nav" data-view="locations" class="bnav-btn flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium"><i data-lucide="map-pin" class="h-5 w-5"></i>Orte</button>
+        <button data-action="nav" data-view="devices" class="bnav-btn flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium"><i data-lucide="cpu" class="h-5 w-5"></i>Geräte</button>
+        <button data-action="toggle-sidebar" class="flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500"><i data-lucide="menu" class="h-5 w-5"></i>Mehr</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ Dialog: Pflanze hinzufügen / bearbeiten ============ -->
+  <dialog id="dialog-add" class="w-full max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-add" method="dialog" class="space-y-5 p-6">
+      <input type="hidden" name="plantId">
+      <div class="flex items-center justify-between">
+        <h2 id="dialog-add-title" class="text-lg font-bold text-slate-900">Neue Pflanze</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+
+      <fieldset>
+        <legend class="mb-2 text-sm font-medium text-slate-700">Art</legend>
+        <div id="type-options" class="grid grid-cols-3 gap-2 sm:grid-cols-4"></div>
+      </fieldset>
+
+      <fieldset id="variant-field" class="hidden">
+        <legend class="mb-2 text-sm font-medium text-slate-700">Variante</legend>
+        <div id="variant-options" class="grid grid-cols-2 gap-2"></div>
+      </fieldset>
+
+      <label id="strain-field" class="hidden">
+        <span class="text-sm font-medium text-slate-700">Sorte <span class="font-normal text-slate-400">(optional)</span></span>
+        <select name="strainId"
+          class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+        <span class="mt-1 block text-xs text-slate-500">Legt Variante, Blütedauer, pH/EC-Ziele und Gießintervalle fest.</span>
+      </label>
+
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Name</span>
+        <input name="name" required maxlength="40" placeholder="z. B. Ochsenherz #1"
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+      </label>
+
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Keimdatum</span>
+        <input name="germDate" type="date" required
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+      </label>
+
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Ort</span>
+        <select name="locationId"
+          class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+        <span class="mt-1 block text-xs text-slate-500">Orte mit Licht legst du unter „Orte &amp; Licht“ an.</span>
+      </label>
+
+      <fieldset class="rounded-xl border border-slate-200 p-3">
+        <legend class="px-1 text-sm font-medium text-slate-700">Gießempfehlung <span class="font-normal text-slate-400">(optional)</span></legend>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Topfgröße in Litern</span>
+            <input name="potLiters" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="z. B. 11"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Topfart</span>
+            <select name="potType" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-xs font-medium text-slate-600">Erde aus dem Katalog <span class="font-normal text-slate-400">(optional)</span></span>
+            <select name="substrateId" data-change="plant-substrate" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-xs font-medium text-slate-600">Substrat</span>
+            <select name="substrate" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+          </label>
+        </div>
+        <span class="mt-2 block text-xs text-slate-500">Aus Topfgröße, Substrat, Wachstumsphase und – falls am Ort ein Sensor hängt – Temperatur und Luftfeuchte berechnet die App Gießmenge, Intervall, Tages- und Wochenbedarf. Kokos wird z. B. kleiner und häufiger gegossen als Erde.</span>
+      </fieldset>
+
+      <label id="flip-field" class="hidden">
+        <span class="text-sm font-medium text-slate-700">Auf 12/12 umgestellt am <span class="font-normal text-slate-400">(optional)</span></span>
+        <input name="flipDate" type="date"
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+        <span class="mt-1 block text-xs text-slate-500">Leer lassen, solange die Pflanze noch im Wachstum (18/6) ist.</span>
+      </label>
+
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Notizen <span class="font-normal text-slate-400">(optional)</span></span>
+        <textarea name="notes" rows="2" maxlength="500" placeholder="Sorte, Standort, Substrat …"
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></textarea>
+      </label>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button id="dialog-add-submit" type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Anlegen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Ort hinzufügen / bearbeiten ============ -->
+  <dialog id="dialog-location" class="w-full max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-location" method="dialog" class="space-y-5 p-6">
+      <input type="hidden" name="locationId">
+      <div class="flex items-center justify-between">
+        <h2 id="dialog-location-title" class="text-lg font-bold text-slate-900">Neuer Ort</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Name</span>
+        <input name="locName" required maxlength="40" placeholder="z. B. Growbox 80×80, Fensterbank Küche"
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+      </label>
+
+      <fieldset>
+        <legend class="mb-2 text-sm font-medium text-slate-700">Art des Orts</legend>
+        <div id="location-kinds" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+      </fieldset>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Fläche (m²)</span>
+          <input name="area" type="number" min="0.01" max="1000" step="0.01" placeholder="z. B. 0.64"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Genutzte Fläche (m²)</span>
+          <input name="usedArea" type="number" min="0.01" max="1000" step="0.01" placeholder="wie Fläche" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+          <span class="mt-1 block text-xs text-slate-500">Nur die Fläche unter den Pflanzen; sie bestimmt die Lichtstärke (PPFD).</span>
+        </label>
+        <label id="orientation-field" class="block">
+          <span class="text-sm font-medium text-slate-700">Fensterrichtung</span>
+          <select name="orientation" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"><option value="south">Süd</option><option value="east">Ost</option><option value="west">West</option><option value="north">Nord</option></select>
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Blatt-Offset (°C)</span>
+          <input name="leafOffset" type="number" min="-5" max="5" step="0.5" placeholder="0" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+          <span class="mt-1 block text-xs text-slate-500">Blatt kälter (−2 unter LED) oder wärmer als die Luft; wirkt auf den VPD.</span>
+        </label>
+        <label id="lat-field" class="block">
+          <span class="text-sm font-medium text-slate-700">Breitengrad</span>
+          <input name="latitude" type="number" min="-70" max="70" step="0.1"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+          <span class="mt-1 block text-xs text-slate-500">Für die Tageslänge (DE ≈ 47–55°).</span>
+        </label>
+      </div>
+
+      <fieldset class="rounded-xl border border-slate-200 p-4">
+        <label class="flex items-center gap-2 text-sm font-medium text-slate-700">
+          <input type="checkbox" name="hasLamp" class="h-4 w-4 rounded border-slate-300 text-leaf-600 focus:ring-leaf-500">
+          Lampe vorhanden
+        </label>
+        <p id="lamp-hint" class="mt-1 text-xs text-slate-500"></p>
+        <div id="lamp-fields" class="mt-3 grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Typ</span>
+            <select name="lampType" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm">
+              <option value="led">LED</option>
+              <option value="hps">NDL / HPS</option>
+              <option value="cfl">ESL / Leuchtstoffröhre</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Leistung (Watt, real)</span>
+            <input name="watts" type="number" min="0" max="5000" step="1" placeholder="z. B. 150"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Licht an (Stunden/Tag)</span>
+            <input name="hours" type="number" min="0" max="24" step="0.5"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Einschaltzeit</span>
+            <input name="start" type="time"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Notizen <span class="font-normal text-slate-400">(optional)</span></span>
+        <textarea name="notes" rows="2" maxlength="500" placeholder="Lüftung, Klima, Ausrichtung …"
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></textarea>
+      </label>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Gerät hinzufügen / bearbeiten ============ -->
+  <dialog id="dialog-device" class="w-full max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-device" method="dialog" class="space-y-5 p-6">
+      <input type="hidden" name="deviceId">
+      <div class="flex items-center justify-between">
+        <h2 id="dialog-device-title" class="text-lg font-bold text-slate-900">Neues Gerät</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+
+      <fieldset>
+        <legend class="mb-2 text-sm font-medium text-slate-700">Art</legend>
+        <div id="device-kinds" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+      </fieldset>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Name</span>
+          <input name="devName" required maxlength="60" placeholder="z. B. Hygrometer Box"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">Ort</span>
+          <select name="locationId"
+            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+        </label>
+      </div>
+
+      <label class="block">
+        <span class="text-sm font-medium text-slate-700">Anbindung</span>
+        <select name="driver"
+          class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+        <span id="device-hint" class="mt-1 block text-xs text-slate-500"></span>
+      </label>
+
+      <div id="device-fields" class="space-y-3"></div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Geräte aus Home Assistant importieren ============ -->
+  <!-- Virtueller Sensor: Messwerte aus dem Kamerabild lesen -->
+  <dialog id="dialog-vsensor" class="w-full max-w-2xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-vsensor" method="dialog" class="space-y-5 p-6">
+      <input type="hidden" name="deviceId">
+      <div class="flex items-center justify-between">
+        <h2 id="dialog-vsensor-title" class="text-lg font-bold text-slate-900">Virtueller Sensor</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-500">Liest die Ziffern einer Anzeige (z. B. Thermo-Hygrometer) im Kamerabild und speichert sie wie einen echten Sensor. Messwerte erscheinen in Verlauf, Orts-Hinweisen und Automatisierungen.</p>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <label class="block text-xs font-medium text-slate-600">Name
+          <input name="vsName" required maxlength="60" placeholder="z. B. Temperatur (Kamera)" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        <label class="block text-xs font-medium text-slate-600">Ort
+          <select name="vsLocation" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+        <label class="block text-xs font-medium text-slate-600">Messgröße
+          <select name="vsMetric" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+      </div>
+
+      <fieldset class="space-y-3 rounded-xl border border-slate-200 p-4">
+        <legend class="px-1 text-sm font-semibold text-slate-800">1 · Kamera &amp; Bereich</legend>
+        <div class="flex flex-wrap items-end gap-2">
+          <label class="min-w-0 flex-1 text-xs font-medium text-slate-600">Kamera
+            <select name="vsCamera" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+          <button type="button" data-action="vs-load-frame" class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Bild laden</button>
+        </div>
+        <p id="vs-frame-msg" class="text-xs text-slate-500">Bild laden, dann den Bereich mit den Ziffern ziehen (Rahmen verschieben, an der Ecke vergrößern).</p>
+        <div id="vs-zoom-field" class="hidden flex-wrap items-center gap-2 text-xs font-medium text-slate-600">Zoom
+          <button type="button" data-action="vs-zoom-out" aria-label="Verkleinern" class="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">−</button>
+          <input type="range" name="vsZoom" min="1" max="12" step="0.5" value="1" class="w-36">
+          <button type="button" data-action="vs-zoom-in" aria-label="Vergrößern" class="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">+</button>
+          <output id="vs-zoom-out" class="w-8 text-slate-500">1×</output>
+          <button type="button" data-action="vs-zoom-fit" class="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Ganzes Bild</button>
+          <button type="button" data-action="vs-zoom-roi" class="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Auf Rahmen</button>
+          <span class="basis-full font-normal text-slate-400">Mausrad = zoomen (zur Mausposition) · Umschalt + ziehen oder mittlere Maustaste = Bild verschieben · ohne Taste ziehen = Rahmen setzen</span></div>
+        <div id="vs-scroll" class="max-h-[60vh] overflow-auto rounded-lg">
+        <div id="vs-stage" class="relative hidden touch-none select-none overflow-hidden rounded-lg bg-slate-900" style="cursor:crosshair;width:100%">
+          <img id="vs-img" alt="Kamerabild" draggable="false" class="block w-full">
+          <div id="vs-roi" class="absolute" style="display:none;cursor:move;box-sizing:border-box;border:1px solid #fff;outline:1px solid #000;background:transparent">
+            <div id="vs-roi-handle" class="absolute" style="right:-11px;bottom:-11px;width:9px;height:9px;box-sizing:border-box;border:1px solid #000;background:#fff;cursor:nwse-resize"></div>
+          </div>
+        </div>
+        </div>
+        <div id="vs-live-field" class="hidden items-center gap-3 text-xs font-medium text-slate-600">Live-Ausschnitt
+          <canvas id="vs-live" class="h-14 rounded border border-slate-300 bg-slate-100"></canvas>
+          <span class="font-normal text-slate-400">zeigt, was unter dem Rahmen liegt – so setzt du ihn auch bei winzigen Ziffern genau</span></div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <label class="block text-xs font-medium text-slate-600">Drehung <output id="vs-angle-out" class="text-slate-400"></output>
+            <input type="range" name="vsAngle" min="-45" max="45" step="0.5" value="0" class="mt-2 w-full"></label>
+          <label class="block text-xs font-medium text-slate-600">Neigung (kursiv) <output id="vs-skew-out" class="text-slate-400"></output>
+            <input type="range" name="vsSkew" min="-30" max="30" step="0.5" value="0" class="mt-2 w-full"></label>
+          <label class="block text-xs font-medium text-slate-600">Ziffern
+            <input type="number" name="vsDigits" min="1" max="6" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+          <label class="block text-xs font-medium text-slate-600">davon Nachkomma
+            <input type="number" name="vsDecimals" min="0" max="5" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        </div>
+        <label class="block text-xs font-medium text-slate-600">Schriftart / Anzeigeart
+          <select name="vsFont" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select>
+          <span class="mt-1 block font-normal text-slate-500">Thermo-Hygrometer-Displays sind meist „Siebensegment“. Für Bildschirmtext, Aufdrucke oder eingeblendete Zahlen eine passende normale Schriftart wählen.</span></label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-xs font-medium text-slate-600">Ziffernfarbe
+            <select name="vsPolarity" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+              <option value="auto">automatisch</option><option value="dark">dunkel auf hell</option><option value="light">hell auf dunkel</option></select></label>
+          <label class="block text-xs font-medium text-slate-600">Hintergrund
+            <select name="vsMethod" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+              <option value="otsu">gleichmäßig</option><option value="adaptive">ungleichmäßig ausgeleuchtet</option></select></label>
+        </div>
+        <p class="text-[11px] text-slate-500">Rahmen eng um die Ziffern ziehen, ohne Komma, Einheit oder Symbole. „Ziffern“ = Anzahl der Stellen (z. B. 3 für 23,5 mit 1 Nachkommastelle); das Komma wird nicht gelesen.</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" data-action="vs-test" class="rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-900">Testen</button>
+          <div id="vs-test" class="min-w-0 flex-1 text-xs text-slate-600"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-3 rounded-xl border border-slate-200 p-4">
+        <legend class="px-1 text-sm font-semibold text-slate-800">2 · Wann auslesen</legend>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-xs font-medium text-slate-600">Bedingung
+            <select name="vsWhen" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+          <label id="vs-interval-field" class="block text-xs font-medium text-slate-600">Intervall (Minuten)
+            <input type="number" name="vsInterval" min="1" max="1440" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        </div>
+        <div id="vs-window-fields" class="grid grid-cols-2 gap-3">
+          <label class="block text-xs font-medium text-slate-600">von <input type="time" name="vsWinStart" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+          <label class="block text-xs font-medium text-slate-600">bis <input type="time" name="vsWinEnd" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        </div>
+        <label id="vs-times-field" class="block text-xs font-medium text-slate-600">Uhrzeiten (kommagetrennt)
+          <input name="vsTimes" placeholder="07:00, 19:00" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        <p id="vs-when-hint" class="text-[11px] text-slate-500"></p>
+      </fieldset>
+
+      <fieldset class="space-y-3 rounded-xl border border-slate-200 p-4">
+        <legend class="px-1 text-sm font-semibold text-slate-800">3 · Wann speichern</legend>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <label class="block text-xs font-medium text-slate-600 sm:col-span-2">Speichern
+            <select name="vsSaveMode" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+          <label class="block text-xs font-medium text-slate-600 sm:col-span-2">Mindestabstand (Minuten, 0 = keiner)
+            <input type="number" name="vsSaveEvery" min="0" max="1440" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+          <label class="block text-xs font-medium text-slate-600">Gültig ab
+            <input type="number" name="vsMin" step="any" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+          <label class="block text-xs font-medium text-slate-600">Gültig bis
+            <input type="number" name="vsMax" step="any" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+          <label class="block text-xs font-medium text-slate-600">Max. Sprung
+            <input type="number" name="vsMaxJump" min="0" step="any" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        </div>
+        <label class="flex items-start gap-2 text-xs font-medium text-slate-600">
+          <input type="checkbox" name="vsConfirm" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-leaf-600">
+          <span>Wert erst speichern, wenn zwei Auslesungen kurz hintereinander übereinstimmen
+            <span class="block font-normal text-slate-500">Schützt Automatisierungen vor Lesefehlern. Größere Sprünge als „Max. Sprung“ werden immer bestätigt.</span></span></label>
+        <label class="flex items-center gap-2 text-xs font-medium text-slate-600">
+          <input type="checkbox" name="vsEnabled" class="h-4 w-4 rounded border-slate-300 text-leaf-600"> Sensor aktiv</label>
+      </fieldset>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-tuya-import" class="w-full max-w-3xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <div class="p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Geräte aus Tuya / LSC</h2>
+          <p class="text-sm text-slate-500">Steckdosen und Sensoren deines App-Kontos – Art und Ort lassen sich anpassen.</p>
+        </div>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="tuya-import-content"></div>
+    </div>
+  </dialog>
+
+  <dialog id="dialog-ha-import"class="w-full max-w-3xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <div class="p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Geräte aus Home Assistant</h2>
+          <p class="text-sm text-slate-500">Erkannte Sensoren, Steckdosen, Controller und Kameras – Art und Ort lassen sich anpassen.</p>
+        </div>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="ha-import-content"></div>
+    </div>
+  </dialog>
+
+  <!-- ============ Dialog: Sorte hinzufügen / bearbeiten ============ -->
+  <dialog id="dialog-strain" class="w-full max-w-2xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-strain" method="dialog" class="flex max-h-[90vh] flex-col">
+      <div class="flex items-center justify-between p-6 pb-3">
+        <h2 id="dialog-strain-title" class="text-lg font-bold text-slate-900">Neue Sorte</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="strain-form-body" class="space-y-5 overflow-y-auto px-6 pb-2"></div>
+      <div class="flex justify-end gap-2 border-t border-slate-100 p-4">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Dünger hinzufügen / bearbeiten ============ -->
+  <dialog id="dialog-fert" class="w-full max-w-2xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-fert" method="dialog" class="flex max-h-[90vh] flex-col">
+      <input type="hidden" name="fertId">
+      <div class="flex items-center justify-between p-6 pb-3">
+        <h2 id="dialog-fert-title" class="text-lg font-bold text-slate-900">Eigenen Dünger hinzufügen</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="fert-form-body" class="space-y-5 overflow-y-auto px-6 pb-2"></div>
+      <div class="flex justify-end gap-2 border-t border-slate-100 p-4">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Erde hinzufügen / bearbeiten ============ -->
+  <dialog id="dialog-sub" class="w-full max-w-2xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-sub" method="dialog" class="flex max-h-[90vh] flex-col">
+      <input type="hidden" name="subId">
+      <div class="flex items-center justify-between p-6 pb-3">
+        <h2 id="dialog-sub-title" class="text-lg font-bold text-slate-900">Eigene Erde hinzufügen</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="sub-form-body" class="space-y-4 overflow-y-auto px-6 pb-2"></div>
+      <div class="flex justify-end gap-2 border-t border-slate-100 p-4">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Hilfe zum JSON-Format der Sorten ============ -->
+  <dialog id="dialog-strain-help" class="w-full max-w-4xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <div id="strain-help-content" class="max-h-[90vh] overflow-y-auto p-6"></div>
+  </dialog>
+
+  <!-- ============ Dialog: Automatisierung hinzufügen / bearbeiten ============ -->
+  <dialog id="dialog-automation" class="w-full max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-automation" method="dialog" class="flex max-h-[90vh] flex-col">
+      <input type="hidden" name="automationId">
+      <div class="flex items-center justify-between p-6 pb-3">
+        <h2 id="dialog-automation-title" class="text-lg font-bold text-slate-900">Neue Automatisierung</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div class="space-y-5 overflow-y-auto px-6 pb-2">
+        <fieldset>
+          <legend class="mb-2 text-sm font-medium text-slate-700">Art</legend>
+          <div id="automation-types" class="grid gap-2 sm:grid-cols-3"></div>
+          <p id="automation-type-hint" class="mt-2 text-xs text-slate-500"></p>
+        </fieldset>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">Name</span>
+            <input name="autoName" maxlength="60" placeholder="z. B. Licht Growbox"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30">
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">Ort</span>
+            <select name="locationId"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30 bg-white"></select>
+          </label>
+        </div>
+        <div id="automation-fields" class="space-y-3"></div>
+        <label class="flex items-center gap-2 text-sm font-medium text-slate-700">
+          <input type="checkbox" name="enabled" checked class="h-4 w-4 rounded border-slate-300 text-leaf-600 focus:ring-leaf-500"> Aktiv
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 border-t border-slate-100 p-4">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Kalendereintrag ============ -->
+  <dialog id="dialog-calentry" class="w-full max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <form id="form-calentry" method="dialog" class="space-y-4 p-6">
+      <input type="hidden" name="entryId"><input type="hidden" name="moveUid">
+      <div class="flex items-center justify-between">
+        <h2 id="dialog-calentry-title" class="text-lg font-bold text-slate-900">Eintrag hinzufügen</h2>
+        <button type="button" data-action="close-dialog" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <p id="calentry-move-title" class="hidden rounded-lg bg-slate-50 p-3 text-sm text-slate-700"></p>
+      <div id="calentry-fields" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block"><span class="text-sm font-medium text-slate-700">Pflanze</span><select name="plantId" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+          <label class="block"><span class="text-sm font-medium text-slate-700">Art</span><select name="kind" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+        </div>
+        <label id="calentry-light" class="block"><span class="text-sm font-medium text-slate-700">Neuer Lichtzyklus (an/aus)</span><select name="light" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></select></label>
+        <label class="block"><span class="text-sm font-medium text-slate-700">Bezeichnung <span class="font-normal text-slate-400">(optional)</span></span>
+          <input name="title" maxlength="80" placeholder="z. B. Bloom-Dünger 2 ml/l" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        <div id="calentry-values" class="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-3">
+          <label class="block"><span class="text-sm font-medium text-slate-700">Menge (ml)</span><input type="number" name="amount" min="0" max="100000" step="10" inputmode="numeric" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+          <label class="block"><span class="text-sm font-medium text-slate-700">pH</span><input type="number" name="ph" min="0" max="14" step="0.1" inputmode="decimal" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+          <label class="block"><span class="text-sm font-medium text-slate-700">EC</span><input type="number" name="ec" min="0" max="10" step="0.1" inputmode="decimal" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+        </div>
+        <label class="block"><span class="text-sm font-medium text-slate-700">Notiz <span class="font-normal text-slate-400">(optional)</span></span>
+          <input name="note" maxlength="200" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+      </div>
+      <label class="block"><span class="text-sm font-medium text-slate-700">Datum</span><input type="date" name="date" required class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30"></label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-action="close-dialog" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Abbrechen</button>
+        <button type="submit" class="rounded-lg bg-leaf-600 px-4 py-2 text-sm font-semibold text-white hover:bg-leaf-700">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Dialog: Krankheit / Schädling ============ -->
+  <dialog id="dialog-disease" class="w-full max-w-2xl overflow-hidden rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <div id="disease-content"></div>
+  </dialog>
+
+  <!-- ============ Dialog: Pflanzen-Detail ============ -->
+  <dialog id="dialog-detail" class="w-full max-w-2xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+    <div id="detail-content"></div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

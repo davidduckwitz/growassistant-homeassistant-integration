@@ -1,0 +1,4 @@
+# App-Repository für Home Assistant (Einstellungen → Apps → App-Store → ⋮ → Repositories)
+name: GrowAssistent
+url: https://github.com/davidduckwitz/growassistant-homeassistant-integration
+maintainer: davidduckwitz

@@ -1,0 +1,22 @@
+# Home-Assistant-App „GrowAssistent“.
+# Version und Image setzt homeassistant/build-image.ps1 beim Veröffentlichen (Version = Desktop-App-Version).
+name: GrowAssistent
+version: "1.9.12"
+slug: growassistent
+url: https://github.com/davidduckwitz/growassistant-homeassistant-integration
+description: Pflanzen-Tagebuch mit Phasen, Aufgaben, Licht-, Klima- und Gieß-Empfehlungen – Sensoren und Steckdosen direkt aus Home Assistant
+arch:
+  - aarch64
+  - armv7
+  - amd64
+startup: application
+boot: auto
+# Oberfläche als Panel in der Seitenleiste, angemeldet über Home Assistant (kein eigener Port nach außen)
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:sprout
+panel_title: GrowAssistent
+# Zugriff auf Geräte, Zustände und Dienste von Home Assistant (SUPERVISOR_TOKEN)
+homeassistant_api: true
+# SQLite-Datenbank liegt in /data – für ein konsistentes Backup die App währenddessen anhalten
+backup: cold

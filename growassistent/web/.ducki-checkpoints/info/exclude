@@ -1,0 +1,10 @@
+node_modules/
+.git/
+.ducki-checkpoints/
+dist/
+build/
+.next/
+.turbo/
+coverage/
+*.log
+*.bak

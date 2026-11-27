@@ -1,0 +1,1280 @@
+{
+ "version": 2,
+ "_hinweis": "Dünger-Katalog. Dosierungen pro Liter Gießwasser, per Websuche gegen Hersteller- und Händlerangaben abgeglichen (Feld \"checked\" = Prüfdatum, \"source\" = Quelle). Immer die Angaben auf der Packung beachten. Pflicht: id, name, dose, unit. Optional: brand, kind, form, group, plants, media, npk, dropMl, cap, freq, note, source, image, checked.",
+ "fertilizers": [
+  {
+   "id": "biobizz-bio-grow",
+   "brand": "BioBizz",
+   "name": "Bio·Grow",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     1,
+     4
+    ],
+    "flower": [
+     1,
+     2
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Organischer Wachstumsdünger. Mit 1–2 ml/l beginnen, nach Reaktion der Pflanze steigern; in der Blüte nur noch niedrig.",
+   "source": "https://www.bushplanet.com/mediafiles/Sonstiges/biobizz/biobizz-grow-schedule-en.pdf",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "biobizz-bio-bloom",
+   "brand": "BioBizz",
+   "name": "Bio·Bloom",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     1,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Organischer Blütedünger. Mit 1–2 ml/l beginnen, bis 4 ml/l steigern.",
+   "source": "https://www.bushplanet.com/mediafiles/Sonstiges/biobizz/biobizz-grow-schedule-en.pdf",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "biobizz-top-max",
+   "brand": "BioBizz",
+   "name": "Top·Max",
+   "kind": "booster",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     1,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Blüte-Stimulator, zusammen mit Bio·Bloom.",
+   "source": "https://www.bushplanet.com/mediafiles/Sonstiges/biobizz/biobizz-grow-schedule-en.pdf",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "biobizz-alg-a-mic",
+   "brand": "BioBizz",
+   "name": "Alg·A·Mic",
+   "kind": "additive",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     1,
+     3
+    ],
+    "flower": [
+     1,
+     3
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Algenextrakt als Wachstumsstimulator.",
+   "source": "https://www.bushplanet.com/mediafiles/Sonstiges/biobizz/biobizz-grow-schedule-en.pdf",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "biobizz-root-juice",
+   "brand": "BioBizz",
+   "name": "Root·Juice",
+   "kind": "root",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     2,
+     4
+    ],
+    "veg": [
+     2,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Wurzelstimulator.",
+   "source": "https://www.bushplanet.com/mediafiles/Sonstiges/biobizz/biobizz-grow-schedule-en.pdf",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-terra-vega",
+   "brand": "Canna",
+   "name": "Terra Vega",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     5,
+     5
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Herstellerangabe: 50 ml auf 10 l Wasser (1:200). In den ersten Blütewochen zusammen mit Terra Flores nutzbar.",
+   "source": "https://www.canna-de.com/canna-terra-vega",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-terra-flores",
+   "brand": "Canna",
+   "name": "Terra Flores",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     5,
+     7
+    ]
+   },
+   "freq": "1–3× pro Woche",
+   "note": "Je nach Phase 50–70 ml auf 10 l Wasser.",
+   "source": "https://www.growshop.de/Duenger/Canna/Canna-Terra-Flores-Bluetephase-1-Liter::34.html",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-coco-a-b",
+   "brand": "Canna",
+   "name": "Coco A+B",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     2,
+     2
+    ],
+    "flower": [
+     2,
+     2
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Zweiteiler: je 2 ml A und 2 ml B pro Liter (Menge gilt für jede Komponente). Erst A einrühren, dann B – A und B nie unverdünnt mischen.",
+   "source": "https://www.canna-de.com/faq",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-aqua-vega-a-b",
+   "brand": "Canna",
+   "name": "Aqua Vega A+B",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     2,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Zweiteiler: Menge gilt je Komponente (A und B). Erst A einrühren, dann B.",
+   "source": "https://www.canna-de.com/canna-aqua-vega",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-aqua-flores-a-b",
+   "brand": "Canna",
+   "name": "Aqua Flores A+B",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     3,
+     3
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Zweiteiler: Menge gilt je Komponente (A und B).",
+   "source": "https://www.grow-guru.com/grow-duenger/canna/629-canna-aqua-flores-ab.html",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-rhizotonic",
+   "brand": "Canna",
+   "name": "Rhizotonic",
+   "kind": "root",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     4,
+     4
+    ],
+    "veg": [
+     4,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen, bis Blühbeginn",
+   "note": "Wurzelstimulator, 4 ml pro Liter.",
+   "source": "https://www.canna-de.com/faq",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-cannazym",
+   "brand": "Canna",
+   "name": "Cannazym",
+   "kind": "additive",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     2,
+     2.5
+    ],
+    "flower": [
+     2,
+     2.5
+    ]
+   },
+   "freq": "alle 1–2 Wochen",
+   "note": "Enzyme gegen abgestorbene Wurzelmasse; 20–25 ml auf 10 l Wasser.",
+   "source": "https://www.canna-de.com/faq",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-pk-13-14",
+   "brand": "Canna",
+   "name": "PK 13/14",
+   "kind": "booster",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     1.5,
+     1.5
+    ]
+   },
+   "npk": [
+    0,
+    13,
+    14
+   ],
+   "freq": "nur 3–6 Tage, in den letzten 3 Wochen vor der Ernte",
+   "note": "Phosphor-Kalium-Booster, 15 ml auf 10 l Wasser. Nur kurz anwenden.",
+   "source": "https://www.canna-de.com/canna-pk-1314",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "canna-boost-accelerator",
+   "brand": "Canna",
+   "name": "Boost Accelerator",
+   "kind": "booster",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     2,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Ab Blütenbildung; normal 20 ml auf 10 l (1:500), maximal 40 ml auf 10 l (1:250).",
+   "source": "https://www.canna-de.com/cannaboost-accelerator",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "plagron-alga-grow",
+   "brand": "Plagron",
+   "name": "Alga Grow",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     4,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Organischer Wachstumsdünger, 4 ml pro Liter (1:250). Nicht für Hydro.",
+   "source": "https://plagron.com/en/hobby/products/alga-grow",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "plagron-alga-bloom",
+   "brand": "Plagron",
+   "name": "Alga Bloom",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     4,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Organischer Blütedünger, 4 ml pro Liter (1:250). Nicht für Hydro.",
+   "source": "https://plagron.com/en/hobby/products/alga-bloom",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "plagron-power-roots",
+   "brand": "Plagron",
+   "name": "Power Roots",
+   "kind": "root",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     1,
+     1
+    ],
+    "veg": [
+     1,
+     1
+    ],
+    "flower": [
+     1,
+     1
+    ]
+   },
+   "freq": "bei jedem Gießen, bis zur 4. Blütewoche",
+   "note": "Wurzelstimulator, 1 ml pro Liter (1:1000).",
+   "source": "https://www.evolvegardensupply.com/products/plagron-power-roots",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "plagron-green-sensation",
+   "brand": "Plagron",
+   "name": "Green Sensation",
+   "kind": "booster",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     1,
+     1
+    ]
+   },
+   "freq": "in den Blütewochen, danach Basisdünger bis zum Ziel-EC",
+   "note": "Blütebooster, 1 ml pro Liter.",
+   "source": "https://themariashop.com/en/plagron-feeding-chart/",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "plagron-cal-mag-pro",
+   "brand": "Plagron",
+   "name": "Cal-Mag Pro",
+   "kind": "calmag",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     1,
+     1
+    ],
+    "veg": [
+     1,
+     1
+    ],
+    "flower": [
+     1,
+     1
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Calcium/Magnesium, maximal 1 ml pro Liter (1:1000); vor allem bei weichem Wasser und Kokos.",
+   "source": "https://growdiaries.com/grow-questions/82009-plagron-calmag-recommended-dose",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "hesi-tnt-complex",
+   "brand": "Hesi",
+   "name": "TNT-Complex (Wachstum)",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     2.5,
+     2.5
+    ],
+    "veg": [
+     2.5,
+     5
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Wachstumsdünger, 2,5–5 ml pro Liter.",
+   "source": "https://www.simple-grow.de/blogs/post/hesi-duengeschema",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "hesi-bloom-complex",
+   "brand": "Hesi",
+   "name": "Blüte-Complex",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     5,
+     5
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Blütedünger, 5 ml pro Liter.",
+   "source": "https://www.simple-grow.de/blogs/post/hesi-duengeschema",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "hesi-coco",
+   "brand": "Hesi",
+   "name": "Coco",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     3,
+     3
+    ],
+    "flower": [
+     5,
+     5
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Kokos-Basisdünger: 3 ml/l im Wachstum (30 ml auf 10 l), 5 ml/l in der Blüte (50 ml auf 10 l).",
+   "source": "https://www.grow-guru.com/grow-duenger/hesi/905-hesi-coco.html",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "hesi-root-complex",
+   "brand": "Hesi",
+   "name": "Wurzel-Complex",
+   "kind": "root",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     2.5,
+     5
+    ],
+    "veg": [
+     2.5,
+     5
+    ]
+   },
+   "freq": "bis zur ersten Blütewoche",
+   "note": "Wurzelstimulator: 5 ml/l, bei häufiger Anwendung 2,5 ml/l. Ab der ersten Blütewoche absetzen.",
+   "source": "https://www.grow-guru.com/grow-duenger/hesi-wurzel-complex",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "hesi-phosphor-plus",
+   "brand": "Hesi",
+   "name": "Phosphor Plus",
+   "kind": "booster",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     2.5,
+     2.5
+    ]
+   },
+   "freq": "2. Blütehälfte bis 1 Woche vor Zyklusende",
+   "note": "25 ml auf 10 l Wasser; in den letzten Wochen schrittweise steigern.",
+   "source": "https://www.growland.net/mediafiles/pdf/Hesi/Deutsch/Hesi_Phosphor-Plus-DE-label.pdf",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "atami-ata-nrg-growth-c",
+   "brand": "Atami",
+   "name": "ATA NRG Growth-C",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     3,
+     5
+    ]
+   },
+   "npk": [
+    2,
+    3,
+    5
+   ],
+   "freq": "bei jedem Gießen",
+   "note": "Organo-mineralischer Wachstumsdünger. Nicht für Bewässerungssysteme geeignet.",
+   "source": "https://atami.com/de/produkt/ata-nrg-growth-c",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "atami-ata-nrg-bloom-c",
+   "brand": "Atami",
+   "name": "ATA NRG Bloom-C",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     1,
+     3
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Organo-mineralischer Blütedünger (PK 17-13). Nicht für Bewässerungssysteme geeignet.",
+   "source": "https://atami.com/product/ata-nrg-bloom-c/",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "atami-bloombastic",
+   "brand": "Atami",
+   "name": "Bloombastic",
+   "kind": "booster",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "flower": [
+     0.5,
+     1
+    ]
+   },
+   "npk": [
+    0,
+    14,
+    15
+   ],
+   "freq": "letzte 4–6 Wochen der Blüte",
+   "note": "Blütestimulator; nicht mit weiterem PK-Dünger kombinieren (Überdüngung).",
+   "source": "https://atami.com/de/produkt/bloombastic",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "gh-flora-micro",
+   "brand": "General Hydroponics",
+   "name": "Flora Micro",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     0.5,
+     0.5
+    ],
+    "veg": [
+     1.1,
+     1.8
+    ],
+    "flower": [
+     1.2,
+     1.6
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Dreiteiler: Micro, Gro und Bloom immer zusammen; Micro zuerst ins Wasser. Letzte Woche vor Ernte nur reduzieren/spülen.",
+   "source": "https://generalhydroponics.com/pages/flora-series-3-part-feed-program",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "gh-flora-gro",
+   "brand": "General Hydroponics",
+   "name": "Flora Gro",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     0.5,
+     0.5
+    ],
+    "veg": [
+     1,
+     1.7
+    ],
+    "flower": [
+     1.2,
+     1.4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Dreiteiler: nach Micro zugeben.",
+   "source": "https://generalhydroponics.com/pages/flora-series-3-part-feed-program",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "gh-flora-bloom",
+   "brand": "General Hydroponics",
+   "name": "Flora Bloom",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     0.5,
+     0.5
+    ],
+    "veg": [
+     0.8,
+     1.3
+    ],
+    "flower": [
+     1.5,
+     2
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Dreiteiler: zuletzt zugeben.",
+   "source": "https://generalhydroponics.com/pages/flora-series-3-part-feed-program",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "an-ph-perfect-grow",
+   "brand": "Advanced Nutrients",
+   "name": "pH Perfect Grow",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     1,
+     1
+    ],
+    "veg": [
+     1,
+     4
+    ],
+    "flower": [
+     4,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Dreiteiler: Woche 1 mit 1 ml/l, jede Woche +1 ml/l bis 4 ml/l; in der Blüte 4 ml/l.",
+   "source": "https://www.advancednutrients.com/products/ph-perfect-grow-micro-bloom/",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "an-ph-perfect-micro",
+   "brand": "Advanced Nutrients",
+   "name": "pH Perfect Micro",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     1,
+     1
+    ],
+    "veg": [
+     1,
+     4
+    ],
+    "flower": [
+     4,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Dreiteiler: Micro zuerst ins Wasser geben.",
+   "source": "https://www.advancednutrients.com/products/ph-perfect-grow-micro-bloom/",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "an-ph-perfect-bloom",
+   "brand": "Advanced Nutrients",
+   "name": "pH Perfect Bloom",
+   "kind": "base",
+   "form": "liquid",
+   "group": "cannabis",
+   "plants": [
+    "cannabis"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     1,
+     1
+    ],
+    "veg": [
+     1,
+     4
+    ],
+    "flower": [
+     4,
+     4
+    ]
+   },
+   "freq": "bei jedem Gießen",
+   "note": "Dreiteiler: zuletzt zugeben. In der letzten Woche vor der Ernte nicht mehr düngen.",
+   "source": "https://www.advancednutrients.com/products/ph-perfect-grow-micro-bloom/",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "neudorff-azet-tomaten-gemuese",
+   "brand": "Neudorff",
+   "name": "Azet Tomaten- & GemüseDünger",
+   "kind": "organic",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "@garden"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     10,
+     10
+    ],
+    "flower": [
+     10,
+     10
+    ]
+   },
+   "freq": "wöchentlich",
+   "note": "Organischer NPK-Flüssigdünger; 1 l reicht für 100 l Gießwasser (= 10 ml/l).",
+   "source": "https://www.kaufland.at/product/530340416/",
+   "checked": "2026-10-06",
+   "organic": true
+  },
+  {
+   "id": "manna-bio-tomaten-gemuese",
+   "brand": "Manna",
+   "name": "Bio Tomaten- & Gemüsedünger",
+   "kind": "organic",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "@garden"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     4,
+     4
+    ],
+    "flower": [
+     4,
+     4
+    ]
+   },
+   "freq": "bis Blühbeginn 1× pro Woche, danach 1–2× pro Woche",
+   "note": "1 Deckelfüllung (40 ml) auf 10 l Gießwasser.",
+   "source": "https://media.hornbach.at/hb/datasheet/as.48606588.pdf",
+   "checked": "2026-10-06",
+   "cap": {
+    "ml": 40,
+    "label": "Deckel"
+   }
+  },
+  {
+   "id": "compo-bio-tomatendunger",
+   "brand": "Compo",
+   "name": "Bio Tomatendünger",
+   "kind": "organic",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "@garden"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     7,
+     7
+    ],
+    "flower": [
+     7,
+     7
+    ]
+   },
+   "freq": "März–Oktober 1–2× pro Woche",
+   "note": "7 ml auf 1 l Wasser (Dosierstufe I auf 1 l, II auf 1,5 l, III auf 2 l).",
+   "source": "https://www.kiesundco.de/compo-bio-tomatenduenger-1-l",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "compo-bio-obst-gemuesedunger",
+   "brand": "Compo",
+   "name": "Bio Obst- & Gemüsedünger",
+   "kind": "organic",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "@garden"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     7,
+     7
+    ],
+    "flower": [
+     7,
+     7
+    ]
+   },
+   "freq": "1–2× pro Woche",
+   "note": "Dosierhilfe im Deckel: Stufe I auf 1 l Wasser (7 ml, wie beim Tomatendünger), ganze Kappe auf 3,5 l.",
+   "source": "https://www.compo.de/produkte/duenger-blattpflege/kraeuter-obst-gemuese/compo-bio-obst-und-gemueseduenger",
+   "checked": "2026-10-06"
+  },
+  {
+   "id": "substral-naturen-bio-tomaten",
+   "brand": "Substral",
+   "name": "Naturen Bio Tomatendünger",
+   "kind": "organic",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "@garden"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     14,
+     14
+    ],
+    "flower": [
+     14,
+     14
+    ]
+   },
+   "npk": [
+    3,
+    2,
+    5
+   ],
+   "freq": "wöchentlich",
+   "note": "½ Dosierkappe (14 ml) pro Liter Gießwasser bzw. 1 Kappe auf 2 l.",
+   "source": "https://www.lovethegarden.com/de-de/produkt/substral-naturen-tomaten-nahrung-1l",
+   "checked": "2026-10-06",
+   "cap": {
+    "ml": 28,
+    "label": "Kappe"
+   }
+  },
+  {
+   "id": "wuxal-universal",
+   "brand": "Wuxal",
+   "name": "Universaldünger (ehem. Super)",
+   "kind": "base",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "@garden"
+   ],
+   "media": [
+    "soil",
+    "coco"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     1,
+     1
+    ],
+    "veg": [
+     1,
+     2
+    ],
+    "flower": [
+     1,
+     2
+    ]
+   },
+   "npk": [
+    8,
+    8,
+    6
+   ],
+   "freq": "1–2× pro Woche",
+   "note": "1–2 ml pro Liter (20 ml auf 10 l = 1 Messkappe), auch als Blattdünger.",
+   "source": "https://media.gardopia.de/sdb/manna/WUXAL-Universalduenger.pdf",
+   "checked": "2026-10-06",
+   "cap": {
+    "ml": 20,
+    "label": "Kappe"
+   }
+  },
+  {
+   "id": "gardol-pure-nature-tomaten",
+   "brand": "Gardol",
+   "name": "Pure Nature Bio Tomatendünger",
+   "kind": "organic",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "@garden"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "veg": [
+     10,
+     10
+    ],
+    "flower": [
+     10,
+     10
+    ]
+   },
+   "freq": "wöchentlich",
+   "note": "½ Messkappe auf 1 l Gießwasser (1 l Flasche reicht für 100 l = 10 ml/l).",
+   "source": "https://www.bauhaus.info/fluessigduenger/gardol-pure-nature-bio-tomatenduenger/p/23847392",
+   "checked": "2026-10-06",
+   "cap": {
+    "ml": 20,
+    "label": "Kappe"
+   }
+  },
+  {
+   "id": "brennnessel-jauche",
+   "brand": "Selbstgemacht",
+   "name": "Brennnesseljauche",
+   "kind": "organic",
+   "form": "liquid",
+   "group": "garden",
+   "plants": [
+    "*"
+   ],
+   "media": [
+    "soil"
+   ],
+   "unit": "ml",
+   "dose": {
+    "seedling": [
+     50,
+     50
+    ],
+    "veg": [
+     50,
+     100
+    ],
+    "flower": [
+     50,
+     100
+    ]
+   },
+   "freq": "alle 1–2 Wochen",
+   "note": "Vergorene Jauche 1:20 (50 ml/l) für Jungpflanzen und empfindliche Pflanzen, 1:10 (100 ml/l) für Starkzehrer; nicht über die Blätter geben.",
+   "source": "https://www.plantura.garden/gartenpraxis/duenger/brennesseljauche-und-ackerschachtelhalmtee",
+   "checked": "2026-10-06",
+   "organic": true
+  },
+  {
+   "id": "bittersalz",
+   "brand": "Allgemein",
+   "name": "Bittersalz (Magnesiumsulfat)",
+   "kind": "additive",
+   "form": "powder",
+   "group": "garden",
+   "plants": [
+    "*"
+   ],
+   "media": [
+    "soil",
+    "coco",
+    "hydro"
+   ],
+   "unit": "g",
+   "dose": {
+    "veg": [
+     1,
+     2.5
+    ],
+    "flower": [
+     1,
+     2.5
+    ]
+   },
+   "freq": "1 g/l bei regelmäßiger Gabe; 2–2,5 g/l nur bei akutem Mangel",
+   "note": "Nur bei Magnesiummangel (aufgehellte Blattadern) einsetzen, nicht dauerhaft.",
+   "source": "https://www.auenland.bio/blog/wissen/duenger/bittersalz",
+   "checked": "2026-10-06"
+  }
+ ]
+}
