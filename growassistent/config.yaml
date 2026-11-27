@@ -1,7 +1,7 @@
 # Home-Assistant-App „GrowAssistent“.
 # Version und Image setzt homeassistant/build-image.ps1 beim Veröffentlichen (Version = Desktop-App-Version).
 name: GrowAssistent
-version: "1.9.12"
+version: "1.9.12.1"
 slug: growassistent
 url: https://github.com/davidduckwitz/growassistant-homeassistant-integration
 description: Pflanzen-Tagebuch mit Phasen, Aufgaben, Licht-, Klima- und Gieß-Empfehlungen – Sensoren und Steckdosen direkt aus Home Assistant

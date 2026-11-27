@@ -100,7 +100,7 @@ vorher bei Bedarf unter **Einstellungen → Backup exportieren** sichern.
 Kostenlos nutzbar in deinem Home Assistant, alle Rechte vorbehalten – Details in [LICENSE](LICENSE).
 Bilder, Bibliotheken und Schriften Dritter: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Version 1.9.12 · Weitere Infos in [growassistent/DOCS.md](growassistent/DOCS.md)
+Version 1.9.12.1 · Weitere Infos in [growassistent/DOCS.md](growassistent/DOCS.md)
 
 ---
 
