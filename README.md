@@ -5,28 +5,103 @@ Sensoren, Steckdosen, Lampen, Lüfter und Kameras kommen ohne Einrichtung aus Ho
 
 [![Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdavidduckwitz%2Fgrowassistant-homeassistant-integration)
 
-## Installation
-
-1. Auf den Knopf oben klicken – oder in Home Assistant **Einstellungen → Apps → App-Store → ⋮ → Repositories**
-   öffnen und `https://github.com/davidduckwitz/growassistant-homeassistant-integration` eintragen.
-2. **GrowAssistent** im App-Store öffnen und **Installieren** klicken (dauert einige Minuten; klappt auch auf einem
-   Raspberry Pi 3).
-3. **Starten**, **In Seitenleiste anzeigen** einschalten und GrowAssistent in der Seitenleiste öffnen.
-4. Unter **Geräte → Aus Home Assistant** Sensoren und Steckdosen übernehmen.
-
 ## Was die App kann
 
-- Pflanzen mit Phasen, Aufgaben und Kalender, Sorten-, Dünger- und Erden-Katalog, Ernte und Foto-Tagebuch
+- Pflanzen mit Phasen, Aufgaben und Kalender; Sorten-, Dünger- und Erden-Katalog; Ernte und Foto-Tagebuch
 - Licht-, Klima- (VPD) und Gieß-Empfehlungen je Ort
-- Geräte aus Home Assistant: Messwerte im Verlauf, Kamerabilder, Steckdosen schalten
+- Geräte aus Home Assistant: Messwerte mit Verlauf, Kamerabilder, Steckdosen schalten
 - Automatisierungen (Zeitplan, Licht nach Pflanzenphase, Wenn-dann-Regeln) – laufen auch bei geschlossener Oberfläche
 - Alle Funktionen ohne Lizenzschlüssel
 
-Unterstützt: Raspberry Pi (64 und 32 Bit) sowie PCs/NUCs (amd64) mit Home Assistant OS oder Supervised.
+## Voraussetzungen
 
-Version 1.9.12 · Weitere Infos in [growassistent/DOCS.md](growassistent/DOCS.md)
+- **Home Assistant OS** oder **Home Assistant Supervised** – nur dort gibt es Apps (früher „Add-ons“).
+  Mit Home Assistant Container oder Core lässt sich die App nicht installieren.
+- Raspberry Pi (64 oder 32 Bit, ab Pi 3) oder PC/NUC (amd64)
+- Etwa 150 MB freier Speicher
+
+## Installation – Schritt für Schritt
+
+### 1. Repository hinzufügen
+
+**Mit einem Klick:** Auf den Knopf oben klicken, deinen Home Assistant auswählen und **Hinzufügen** bestätigen.
+
+**Von Hand:**
+1. In Home Assistant **Einstellungen → Apps** öffnen.
+2. Unten rechts auf **App-Store** klicken.
+3. Oben rechts auf **⋮** (drei Punkte) → **Repositories**.
+4. Diese Adresse eintragen und **Hinzufügen** klicken:
+   ```
+   https://github.com/davidduckwitz/growassistant-homeassistant-integration
+   ```
+5. Fenster schließen.
+
+### 2. App installieren
+
+1. Im App-Store oben rechts **⋮ → Nach Updates suchen** wählen und die Seite neu laden (F5).
+2. Im Abschnitt **GrowAssistent** die App **GrowAssistent** öffnen.
+3. **Installieren** klicken. Das dauert einige Minuten (auf einem Raspberry Pi 3 bis etwa 10 Minuten) –
+   die Seite währenddessen offen lassen.
+
+### 3. Starten
+
+1. Auf der Seite der App:
+   - **Beim Start starten** einschalten (startet die App nach einem Neustart von Home Assistant mit),
+   - **Watchdog** einschalten (startet die App neu, falls sie abstürzt),
+   - **In Seitenleiste anzeigen** einschalten.
+2. **Starten** klicken.
+3. Im Reiter **Protokoll** sollten nach einigen Sekunden diese Zeilen stehen:
+   ```
+   [growassistent] Home-Assistant-App: alle Funktionen ohne Lizenz freigeschaltet
+   [worker] gestartet
+   ```
+
+### 4. Einrichten
+
+1. **GrowAssistent** in der Seitenleiste öffnen.
+2. **Orte & Licht → Geräte → Aus Home Assistant**: Die App listet die passenden Geräte aus Home Assistant
+   (Sensoren, Steckdosen, Lampen, Lüfter, Kameras). Gewünschte auswählen, Art und Ort festlegen, **importieren**.
+   Ein Zugangstoken ist nicht nötig – die Verbindung richtet die App selbst ein.
+3. Unter **Orte & Licht** einen Ort anlegen (z. B. „Growzelt“) und die Geräte zuordnen.
+4. Mit **Pflanze hinzufügen** die erste Pflanze mit Keimdatum anlegen – Phasen und Aufgaben werden berechnet.
+5. Optional unter **Automatisierung** Regeln anlegen, z. B. „Licht nach Empfehlung“ für die Steckdose der Lampe.
+   Regeln schalten echte Geräte – vor dem Aktivieren prüfen.
+
+Am Handy: In der Home-Assistant-App erscheint GrowAssistent ebenfalls in der Seitenleiste.
+
+## Updates
+
+Neue Versionen zeigt Home Assistant unter **Einstellungen → Apps** bzw. bei den Updates an.
+**Aktualisieren** klicken – deine Daten bleiben erhalten.
+
+## Daten und Backup
+
+- Alle Daten liegen in der App und sind in jedem **Home-Assistant-Backup** enthalten
+  (Einstellungen → System → Backups). Während des Backups wird die App kurz angehalten.
+- Sicherungen aus der Desktop-App lassen sich in GrowAssistent über **Einstellungen → Backup importieren** übernehmen.
+
+## Wenn etwas nicht klappt
+
+| Problem | Lösung |
+|---|---|
+| GrowAssistent erscheint nicht im App-Store | **⋮ → Nach Updates suchen**, Seite neu laden; prüfen, ob das Repository unter **⋮ → Repositories** steht. |
+| Installation bricht ab | **Einstellungen → System → Protokolle**, oben rechts **Supervisor** wählen – die letzten Zeilen zeigen den Grund (häufig: zu wenig Speicher frei). |
+| Seitenleiste zeigt „Verbindung getrennt“ | Home Assistant startet gerade neu – kurz warten. |
+| Keine Geräte beim Import | Nur Geräte mit passenden Entitäten (Temperatur, Luftfeuchte, Schalter, Licht, Lüfter, Kamera) werden angeboten. |
+| Automatisierung schaltet nicht | Im Protokoll der App nach Zeilen mit `[worker]` suchen; Regel unter **Automatisierung** auf „aktiv“ prüfen. |
+
+## Deinstallieren
+
+**Einstellungen → Apps → GrowAssistent → Deinstallieren.** Dabei werden auch die Daten der App gelöscht –
+vorher bei Bedarf unter **Einstellungen → Backup exportieren** sichern.
 
 ## Lizenz
 
 Kostenlos nutzbar in deinem Home Assistant, alle Rechte vorbehalten – Details in [LICENSE](LICENSE).
 Bilder, Bibliotheken und Schriften Dritter: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Version 1.9.12 · Weitere Infos in [growassistent/DOCS.md](growassistent/DOCS.md)
+
+---
+
+**GrowAssistent als Desktop-App für Windows:** [www.davidduckwitz.de/shop/software/grow-assistant-windows](https://www.davidduckwitz.de/shop/software/grow-assistant-windows/)
